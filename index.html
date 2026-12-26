@@ -273,7 +273,7 @@ function timCam(doc,q){doc.querySelectorAll("mark").forEach(m=>{const p=m.parent
 
 /* ---------- link, cài đặt ---------- */
 function veLink(){trang(dau("Kho link","Mở nhanh Sheet, thư mục ảnh và các trang khác của Lóe")+'<div class="ln">'+D.link.map(l=>'<a href="'+esc(l[2])+'"><b>'+esc(l[0])+'</b><span class="sm mut">'+esc(l[1])+"</span></a>").join("")+"</div>")}
-function veDat(){trang(dau("Cài đặt")+theTb()+'<div class="card"><h2>PIN nhân viên</h2><p class="mut" style="margin-bottom:12px">Mỗi người một PIN, tạo và xoá ở mục Nhân viên.</p><button data-go="nv">Mở mục Nhân viên</button></div><div class="card"><h2>PIN chủ</h2><p class="mut">Muốn đổi: bấm “Khoá máy này”, rồi chọn “Quên PIN chủ, đặt lại”. Phải đăng nhập tài khoản Google của Lóe.</p></div><div class="card"><h2>PIN của Phiếu khách và Thu tiền</h2><p class="mut">Hai app đó vẫn dùng PIN riêng như trước. Nhập một lần trên mỗi máy là được nhớ.</p></div>')}
+function veDat(){trang(dau("Cài đặt")+theTb()+'<div class="card"><h2>PIN nhân viên</h2><p class="mut" style="margin-bottom:12px">Mỗi người một PIN, tạo và xoá ở mục Nhân viên.</p><button data-go="nv">Mở mục Nhân viên</button></div><div class="card"><h2>PIN chủ</h2><p class="mut">Mỗi máy chỉ nhập một lần, trừ khi bạn bấm “Khoá máy này”. Mất máy hoặc muốn đổi PIN: ở màn khoá chọn “Quên PIN chủ, đặt lại”, đăng nhập tài khoản Google của Lóe. Đổi xong, mọi máy cũ đều bị thoát.</p></div><div class="card"><h2>PIN của Phiếu khách và Thu tiền</h2><p class="mut">Hai app đó vẫn dùng PIN riêng như trước. Nhập một lần trên mỗi máy là được nhớ.</p></div>')}
 
 /* ---------- nhân viên ---------- */
 const LINKNV="https://app.loebooth.click/nv/";let NV=null;
@@ -347,7 +347,7 @@ document.addEventListener("toggle",e=>{const d=e.target;if(!d.matches||!d.matche
 function manKhoa(t,s,nhap){$("app").hidden=true;$("lock").hidden=false;$("lt").textContent=t;$("ls").textContent=s;$("p1").hidden=$("lb").hidden=!nhap;$("p1").value="";if(nhap)$("p1").focus()}
 async function khoaLai(l){if($("dlg").open)$("dlg").close();D=null;cam=null;main.textContent="";$("le").textContent=l||"";kho.set("nho",null);kho.set("sach",null);kho.set("may",null);NV=null;quenSw();$("lg").hidden=$("lnv").hidden=true;manKhoa("Đang mở…","",false);
  try{const co=(await goi("trangThai")).coPin;$("lg").href=GOC;$("lg").textContent=co?"Quên PIN chủ, đặt lại":"Mở trang đặt PIN chủ";$("lg").hidden=$("lnv").hidden=false;
-  co?manKhoa("Nhập PIN quản lý","",true):manKhoa("App chưa được kích hoạt","Mở trang đặt PIN chủ bằng tài khoản Google của Lóe.",false)}catch(e){manKhoa("Không kết nối được","Kiểm tra mạng rồi tải lại trang.",false);$("le").textContent=loi(e)}}
+  co?manKhoa("Nhập PIN quản lý","Chỉ nhập một lần, máy này sẽ nhớ luôn.",true):manKhoa("App chưa được kích hoạt","Mở trang đặt PIN chủ bằng tài khoản Google của Lóe.",false)}catch(e){manKhoa("Không kết nối được","Kiểm tra mạng rồi tải lại trang.",false);$("le").textContent=loi(e)}}
 $("lf").onsubmit=async e=>{e.preventDefault();const p=$("p1").value.trim(),b=$("lb");if(b.disabled||b.hidden)return;$("le").textContent="";
  if(!p)return;
  b.disabled=true;b.textContent="Đang kiểm tra…";try{tok=await goi("dangNhap",p);kho.set("tok",tok);await vao()}catch(x){$("le").textContent=loi(x)}finally{b.disabled=false;b.textContent="Mở khoá"}};
@@ -355,7 +355,8 @@ $("lf").onsubmit=async e=>{e.preventDefault();const p=$("p1").value.trim(),b=$("
 function nhoLai(){kho.set("nho",JSON.stringify(D))}
 function hien(){$("lock").hidden=true;$("app").hidden=false;di(kho.get("muc")||"nha")}
 async function vao(){D=await api("layDuLieu");nhoLai();hien();sauVao()}
-function sauVao(){nhoSw("tok",tok);if(D.tb&&D.tb[0])nhoSw("cuoi",D.tb[0].id);if(!kho.get("tatTb"))noiMay().catch(()=>{})}
+/* Xin trình duyệt đừng tự dọn mã đăng nhập khi máy đầy */
+function sauVao(){if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});nhoSw("tok",tok);if(D.tb&&D.tb[0])nhoSw("cuoi",D.tb[0].id);if(!kho.get("tatTb"))noiMay().catch(()=>{})}
 async function moNhanh(cu){D=JSON.parse(cu);hien();const v=sua,m=await api("layDuLieu");if(sua!==v)return;D=m;sauVao();if(JSON.stringify(m)===cu)return;nhoLai();const a=document.activeElement;if(!$("dlg").open&&!(a&&main.contains(a)&&a.matches("input,textarea,select"))&&!["phieu","thu","sach"].includes(cur))di(cur)}
 if(navigator.serviceWorker)navigator.serviceWorker.onmessage=e=>{if(e.data==="tb"&&D){NV=null;di("nv")}};
 (async()=>{if(location.hash==="#tb"){kho.set("muc","nv");history.replaceState(null,"",location.pathname)}if(!tok)return khoaLai("");const cu=kho.get("nho");if(cu)try{return await moNhanh(cu)}catch(e){if(tok&&D)bao("Đang xem dữ liệu cũ: "+loi(e),6000);return}try{await vao()}catch(e){if(tok){manKhoa("Chưa đọc được dữ liệu","Tải lại trang để thử lần nữa.",false);$("le").textContent=loi(e)}}})();

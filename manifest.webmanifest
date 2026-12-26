@@ -1,6 +1,8 @@
 {
  "name": "LÓE! BOOTH",
  "short_name": "LÓE!",
+ "id": "/",
+ "scope": "./",
  "start_url": "./",
  "display": "standalone",
  "background_color": "#efece6",

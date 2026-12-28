@@ -72,12 +72,17 @@ details.ev>summary::-webkit-details-marker{display:none}
 .kv{display:grid;grid-template-columns:130px minmax(0,1fr);gap:8px 14px;margin:14px 0}.kv dt{color:var(--mut)}.kv dd{margin:0;overflow-wrap:anywhere}
 .ck{display:flex;gap:12px;align-items:flex-start;padding:9px 0;cursor:pointer}.ck small{color:var(--mut);display:block;font-size:13px}
 .ck:has(:checked) span{color:var(--mut);text-decoration:line-through}
+.cn{display:flex;gap:12px;align-items:center;padding:10px 0;min-height:52px;border-top:1px solid var(--hair);cursor:pointer}.cn:first-child{border-top:0}.cn small{color:var(--mut);display:block;font-size:14px}
+.dau{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}.dau h2{margin:0}h2.to{font-size:21px;font-weight:800;margin:0}.lon{font-size:21px;font-weight:800;white-space:nowrap}
+.lg{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--hair)}.lg>:last-child{flex:none}.lg>b{font-size:17px;white-space:nowrap}.lg+.al{border-top:1px solid var(--hair)}
 .moc{font-weight:700;margin:14px 0 2px;font-size:15px}
 .bar{height:8px;border-radius:9px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;background:var(--pri);border-radius:9px}
 
 .fm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.fm label{font-size:14px;color:var(--mut);display:grid;gap:4px}.fm .w{grid-column:1/-1}
-.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;margin:0}.kpi dt{font-size:14px;color:var(--mut)}.kpi dd{margin:0;font-size:24px;font-weight:800;letter-spacing:-.01em}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;margin:0}.kpi dt{font-size:14px;color:var(--mut)}.kpi dd{margin:0;font-size:24px;font-weight:800;letter-spacing:-.01em}.kpi.hai{grid-template-columns:repeat(2,minmax(0,1fr))}:is(.hai,.hero dl)>.w{grid-column:1/-1}.kpi dd.lon{font-size:32px;line-height:1.25}
 .tb{overflow-x:auto;margin:10px 0}table{width:100%;border-collapse:collapse;font-size:15px}th{font-size:13px;color:var(--mut);font-weight:600;text-align:left}td,th{padding:10px 12px 10px 0;border-bottom:1px solid var(--hair);vertical-align:top}.r{text-align:right}tr:last-child td{border-bottom:0}
+.tt{padding:0}.tt label{display:grid;place-items:center;min-height:48px;min-width:52px;cursor:pointer}.tt input:disabled{opacity:.45;cursor:default}
+.goi{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.goi button{min-height:44px;padding:0 14px;font-size:15px}.goi .on{background:var(--pri);color:var(--on-pri)}
 .empty{color:var(--mut);padding:18px 0}
 
 .hb{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
@@ -101,7 +106,7 @@ iframe{flex:1;width:100%;border:0;background:var(--bg)}
 #toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--card);padding:12px 20px;border-radius:20px;font-weight:600;z-index:40;max-width:min(92vw,520px);text-align:center}
 dialog{border:0;border-radius:28px;padding:22px;width:min(94vw,560px);background:var(--card);color:var(--ink);max-height:88dvh}dialog::backdrop{background:rgba(0,0,0,.45)}
 #msg{min-height:240px}
-@media(max-width:900px){.two,.hb{grid-template-columns:minmax(0,1fr)}.toc{position:static;display:flex;overflow-x:auto;gap:6px;padding-bottom:4px}.toc button{background:var(--card);white-space:nowrap;min-height:44px;flex:none}}
+@media(max-width:900px){.tq{row-gap:0}.two,.hb{grid-template-columns:minmax(0,1fr)}.toc{position:static;display:flex;overflow-x:auto;gap:6px;padding-bottom:4px}.toc button{background:var(--card);white-space:nowrap;min-height:44px;flex:none}}
 @media(max-width:760px){
  #app{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}#side{display:none}
  #main{padding:18px 14px 28px}
@@ -122,6 +127,7 @@ dialog{border:0;border-radius:28px;padding:22px;width:min(94vw,560px);background
 .hoi{padding:14px 0;border-top:1px solid var(--hair)}.hoi:first-of-type{border-top:0;padding-top:0}
 .tb1{display:block;width:100%;text-align:left;background:none;border-radius:0;border-top:1px solid var(--hair);padding:14px 0;white-space:normal;font-weight:400;height:auto}.tb1:first-of-type{border-top:0}.tb1 b{display:block}.tb1.moi b::before{content:"";display:inline-block;width:9px;height:9px;border-radius:9px;background:var(--pri);margin-right:8px;vertical-align:1px}
 .gio{background:rgba(255,255,255,.12);border-radius:18px;padding:14px 16px;display:grid;gap:10px}.gio .y{width:100%;min-height:52px}
+.gio button:not(.y){min-height:40px;font-size:14px}.in>.gio{background:var(--soft);margin-top:12px}.in>.gio button:not(.y){background:var(--card)}.in>.gio .y{background:var(--pri);color:var(--on-pri)}
 .hero a[href^="tel:"]{color:var(--y);font-weight:700}.kv a[href^="tel:"]{color:var(--pri);font-weight:600}
 @media(max-width:760px){#tabs button{font-size:11.5px}}
 </style>
@@ -146,7 +152,7 @@ const KHO="loeNv.",SWK="loe-nv-rieng",TB_LOI="Có lịch mới, được chốt 
 const U={map:"https://www.google.com/maps/search/?api=1&query=",cal:"https://calendar.google.com/calendar/render?action=TEMPLATE"};
 const I={tb:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 21h4"/>',nv:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',nha:'<path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',lich:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',phieu:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',thu:'<rect x="3" y="6" width="18" height="12" rx="3"/><circle cx="12" cy="12" r="2.5"/>',khach:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M18 8v6M15 11h6"/>',cong:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',sach:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>',link:'<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/>',dat:'<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',khoa:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',them:'<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>',di:'<path d="m9 6 6 6-6 6"/>'};
 const ic=k=>"<svg viewBox='0 0 24 24' aria-hidden='true'>"+I[k]+"</svg>";
-const MUC=[["nha","Hôm nay"],["lich","Lịch ca"],["tb","Thông báo"],["sach","Cẩm nang"],["nv","Tài khoản"]];
+const MUC=[["nha","Hôm nay"],["lich","Lịch ca"],["cong","Công của tôi"],["tb","Thông báo"],["sach","Cẩm nang"],["nv","Tài khoản"]];
 /* Các mốc lấy từ sổ tay vận hành, mục 3, 5, 9 và 10 */
 const VIEC=[["Trước 7 ngày",[["d7-goi","Chốt gói, nhận cọc 30%"],["d7-tin","Đủ thông tin cho phiếu sự kiện","Địa chỉ, tầng hoặc sảnh, chỗ để xe, người liên hệ tại chỗ"]]],["Trước 3 ngày",[["d3-khung","Khách duyệt khung ảnh","Duyệt rồi mới nạp vào phần mềm"]]],["Trước 1 ngày",[["d1-thu","Chụp và in thử 3 tấm, quét thử mã QR"],["d1-pin","Sạc pin máy ảnh, laptop, cục phát wifi, sạc dự phòng"],["d1-giay","Đếm giấy in","Đủ số ảnh dự kiến và 1 cuộn dự phòng"],["d1-nhan","Nhắn người liên hệ xác nhận giờ vào lắp máy"]]],["Ngày sự kiện",[["d0-do","Đối chiếu danh mục thiết bị, chụp ảnh đồ đã xếp"],["d0-lap","Lắp xong trước giờ chụp 30 phút, đủ 6 điểm kiểm tra"],["d0-luu","Sao lưu ảnh trên thẻ nhớ và laptop trước khi tắt máy"],["d0-don","Đối chiếu lại thiết bị khi dọn về"]]],["Trong 48 giờ sau",[["s-anh","Gửi link ảnh và báo giá cho khách"],["s-xin","Xin nhận xét, nhờ giới thiệu bạn bè"],["s-cong","Ghi giờ công, trả công"]]]];
 const $=i=>document.getElementById(i),main=$("main");
@@ -158,10 +164,10 @@ const cach=d=>Math.round((Date.parse(d+"T00:00Z")-Date.parse(nay()+"T00:00Z"))/8
 const dm=d=>d?d.slice(8)+"/"+d.slice(5,7):"",dmy=d=>d?dm(d)+"/"+d.slice(0,4):"chưa có ngày";
 const khi=d=>{const n=cach(d);return n===0?"Hôm nay":n===1?"Ngày mai":n===2?"Ngày kia":n>0?"Còn "+n+" ngày":n===-1?"Hôm qua":-n+" ngày trước"};
 const kho={get:k=>{try{return localStorage.getItem(KHO+k)}catch(e){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(KHO+k):localStorage.setItem(KHO+k,v)}catch(e){}}};
-let tok=kho.get("tok")||"",D=null,cur="nha",moSk="",cam=null,luc=0;
+let tok=kho.get("tok")||"",D=null,cur="nha",moSk="",cam=null,luc=0,CG=null;
 /* Dữ liệu lấy từ Apps Script, qua doPost trong Code.gs */
 const GOC="https://script.google.com/macros/s/AKfycbzfzxRR7XwhvTv2FtcMBt5SdjqW3OU0HnYUWA79eGSEGFiTlxcl93HWQNYLt5-d3MFS/exec";
-const goi=async(fn,...a)=>{let r;try{r=await(await fetch(GOC,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn,a}),credentials:"omit"})).json()}catch(e){throw new Error("Không kết nối được máy chủ, kiểm tra mạng rồi thử lại.")}if("loi" in r)throw new Error(r.loi);return r.kq};
+const goi=async(fn,...a)=>{let r;try{r=await(await fetch(GOC,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn,a}),credentials:"omit"})).json()}catch(e){const x=new Error("Không kết nối được máy chủ, kiểm tra mạng rồi thử lại.");x.mang=1;throw x}if("loi" in r)throw new Error(r.loi);return r.kq};
 const loi=e=>String(e&&e.message||e||"Lỗi không rõ").replace(/^(Error|Exception): /,"");
 let sua=0;
 const api=async(fn,...a)=>{if(!/^lay/.test(fn))sua++;const t=tok;try{const r=await goi(fn,t,...a);if(tok!==t)throw new Error("Máy đã khoá.");return r}catch(e){if(/AUTH/.test(loi(e))){tok="";kho.set("tok",null);await khoaLai("Phiên đã hết, nhập lại mã PIN.");throw new Error("Phiên đã hết, nhập lại mã PIN.")}throw e}};
@@ -180,19 +186,22 @@ const con=e=>!e.huy&&!e.xong&&cach(e.ngay)>=0;
 const xep=a=>a.sort((x,y)=>x.ngay.localeCompare(y.ngay)||x.den.localeCompare(y.den));
 const tapSk=()=>xep(D.sk.filter(con));
 /* Ca của tôi; giữ lại ca hôm qua nếu đã tới mà chưa bấm về */
-const caToi=()=>xep(D.sk.filter(e=>{const c=D.cham[e.id];return e.toi&&con(e)||c&&c.den&&!c.ve&&!e.huy}));
+/* Hôm nay trước, ca nào bấm về rồi thì nhường chỗ cho ca sau trong ngày */
+const caToi=()=>{const c=e=>D.cham[e.id]||{},n=e=>{const d=cach(e.ngay);return d<0?.5:d};return D.sk.filter(e=>e.toi&&con(e)||c(e).den&&!c(e).ve&&!e.huy).sort((a,b)=>n(a)-n(b)||!!c(a).ve-!!c(b).ve||a.den.localeCompare(b.den))};
+const chuaNhan=()=>D.sk.filter(e=>e.toi&&con(e)&&!e.nhan&&!(D.cham[e.id]||{}).den&&!(e.tl&&!diDuoc(e)));
 const canHoi=()=>tapSk().filter(e=>!e.tl&&!e.cu.length);
 const diDuoc=e=>/^ok$/i.test(e.tl);
 const viecSk=()=>VIEC.map(m=>[m[0],m[1].filter(v=>D.viecNv.includes(v[0]))]).filter(m=>m[1].length);
 const chuaDoc=()=>D.tb.filter(t=>t.id>(kho.get("daDoc")||"")).length;
 const soDt=t=>esc(t).replace(/(^|[^\d])(0\d{9})(?!\d)/g,'$1<a href="tel:$2" target="_self">$2</a>');
-const pill=e=>e.huy?'<span class="pill">Đã huỷ</span>':e.toi?(e.tl&&!diDuoc(e)?'<span class="pill wa">Đã báo không đi được</span>':'<span class="pill ok">Bạn đi</span>'):e.cu.length?'<span class="pill">Đủ người</span>':diDuoc(e)?'<span class="pill in">Đã báo đi được</span>':e.tl?'<span class="pill">Không đi được</span>':'<span class="pill wa">Chưa trả lời</span>';
+const pill=e=>e.huy?'<span class="pill">Đã huỷ</span>':e.toi?(e.tl&&!diDuoc(e)?'<span class="pill wa">Đã báo không đi được</span>':e.nhan||!con(e)||(D.cham[e.id]||{}).den?'<span class="pill ok">Bạn đi</span>':'<span class="pill wa">Chưa nhận ca</span>'):e.cu.length?'<span class="pill">Đủ người</span>':diDuoc(e)?'<span class="pill in">Đã báo đi được</span>':e.tl?'<span class="pill">Không đi được</span>':'<span class="pill wa">Chưa trả lời</span>';
 
 /* ---------- khung ---------- */
-function veNav(){const n=canHoi().length,m=chuaDoc(),so=k=>{const x=k==="lich"?n:k==="tb"?m:0;return x?"<i aria-label='"+x+(k==="tb"?" tin chưa đọc":" ca chưa trả lời")+"'>"+x+"</i>":""},ten={nha:"Hôm nay",lich:"Lịch ca",tb:"Tin báo",sach:"Cẩm nang",nv:"Tài khoản"};
+function veNav(){const n=canHoi().length+chuaNhan().length,m=chuaDoc(),so=k=>{const x=k==="lich"?n:k==="tb"?m:0;return x?"<i aria-label='"+x+(k==="tb"?" tin chưa đọc":" ca chờ bạn trả lời")+"'>"+x+"</i>":""},ten={nha:"Hôm nay",lich:"Lịch ca",cong:"Công",tb:"Tin báo",nv:"Tài khoản"};
  $("side").innerHTML='<img class="logo" alt="LÓE! BOOTH" src="'+$("lf").querySelector("img").src+'">'+MUC.map(x=>'<button class="nv'+(x[0]===cur?" on":"")+'" data-go="'+x[0]+'"'+(x[0]===cur?' aria-current="page"':"")+">"+ic(x[0])+x[1]+so(x[0])+"</button>").join("");
- $("tabs").innerHTML=MUC.map(x=>'<button data-go="'+x[0]+'" class="'+(x[0]===cur?"on":"")+'"'+(x[0]===cur?' aria-current="page"':"")+">"+ic(x[0])+ten[x[0]]+so(x[0])+"</button>").join("")}
-const VE={nha:veNha,lich:veLich,tb:veTb,sach:veSach,nv:veToi};
+ /* Thanh dưới chỉ đủ năm nút, Cẩm nang mở từ Tài khoản và từ từng ca */
+ $("tabs").innerHTML=Object.keys(ten).map(k=>{const on=k===cur||k==="nv"&&cur==="sach";return'<button data-go="'+k+'" class="'+(on?"on":"")+'"'+(on?' aria-current="page"':"")+">"+ic(k)+ten[k]+so(k)+"</button>"}).join("")}
+const VE={nha:veNha,lich:veLich,cong:veCong,tb:veTb,sach:veSach,nv:veToi};
 function di(k){if(!VE[k])k="nha";cur=k;kho.set("muc",k);main.scrollTop=0;VE[k]();veNav()}
 /* Vẽ lại tại chỗ, không nhảy về đầu trang */
 function veLai(){const y=main.scrollTop;VE[cur]();veNav();main.scrollTop=y}
@@ -200,33 +209,66 @@ function trang(h){[...main.children].forEach(c=>{if(!c.dataset.khung)c.remove()}
 const dau=(t,s,x)=>'<div class="hd"><div><h1>'+t+"</h1>"+(s?'<p class="mut">'+s+"</p>":"")+"</div>"+(x||"")+"</div>";
 
 /* ---------- hôm nay ---------- */
-const traLoi=e=>'<div class="tl"><button data-tl="OK" data-id="'+esc(e.id)+'" aria-pressed="'+diDuoc(e)+'" class="'+(diDuoc(e)?"co":"")+'">Đi được</button><button data-tl="Không" data-id="'+esc(e.id)+'" aria-pressed="'+(!!e.tl&&!diDuoc(e))+'" class="'+(e.tl&&!diDuoc(e)?"ko":"")+'">Không đi được</button></div>';
-function nutGio(e){const c=D.cham[e.id]||{},n=cach(e.ngay);if(n>0||(!e.toi&&!diDuoc(e)))return"";
- return '<div class="gio">'+(c.den?"<b>Bạn tới lúc "+esc(c.den.slice(-5))+(c.ve?", về lúc "+esc(c.ve.slice(-5)):"")+"</b>":"")+(!c.den&&n===0?'<button class="y" data-gio="den" data-id="'+esc(e.id)+'">Tôi đã tới</button>':c.den&&!c.ve?'<button class="y" data-gio="ve" data-id="'+esc(e.id)+'">Tôi về</button>':"")+"</div>"}
+const traLoi=e=>'<div class="tl">'+(e.toi?'<button data-nhan="'+esc(e.id)+'" aria-pressed="'+!!e.nhan+'" class="'+(e.nhan?"co":"pri")+'">'+(e.nhan?"Đã nhận ca":"Nhận ca này")+"</button>":'<button data-tl="OK" data-id="'+esc(e.id)+'" aria-pressed="'+diDuoc(e)+'" class="'+(diDuoc(e)?"co":"")+'">Đi được</button>')+'<button data-tl="Không" data-id="'+esc(e.id)+'" aria-pressed="'+(!!e.tl&&!diDuoc(e))+'" class="'+(e.tl&&!diDuoc(e)?"ko":"")+'">Không đi được</button></div>';
+function nutGio(e){const c=D.cham[e.id]||{},n=cach(e.ngay);if(n>0||n<-1||e.huy||(!e.toi&&!diDuoc(e)&&!c.den))return"";
+ return '<div class="gio">'+(c.den?"<b>Bạn tới lúc "+esc(c.den.slice(-5))+(c.ve?", về lúc "+esc(c.ve.slice(-5)):"")+"</b>":n<0?"<b>Ca này bạn chưa bấm giờ</b>":"")+(choGui().some(x=>x.id===e.id)?'<span class="sm">Đã lưu trên máy, có mạng app tự gửi.</span>':"")+(!c.den&&n===0?'<button class="y" data-gio="den" data-id="'+esc(e.id)+'">Tôi đã tới</button>':c.den&&!c.ve?'<button class="y" data-gio="ve" data-id="'+esc(e.id)+'">Tôi về</button>':"")+(c.den||n<0?'<button data-sua="'+esc(e.id)+'">'+(c.den?"Bấm nhầm? Sửa giờ":"Ghi giờ")+"</button>":"")+"</div>"}
+/* ---------- chấm giờ khi mất mạng ---------- */
+/* Mất mạng thì giữ giờ trên máy, có mạng gửi sau. Gửi trùng cũng không sao, máy chủ giữ giờ đã có. */
+const docCho=()=>{try{return JSON.parse(kho.get("choGui")||"[]")}catch(e){return[]}},choGui=()=>docCho().filter(x=>x.ai===D.ten);
+const ghiCho=a=>kho.set("choGui",a.length?JSON.stringify(a):null);
+const gioMay=t=>{const d=new Date(t),p=n=>String(n).padStart(2,"0");return p(d.getDate())+"/"+p(d.getMonth()+1)+"/"+d.getFullYear()+" "+p(d.getHours())+":"+p(d.getMinutes())};
+const dapCho=()=>choGui().forEach(x=>{const c=D.cham[x.id]=D.cham[x.id]||{den:"",ve:""};if(!c[x.loai])c[x.loai]=gioMay(x.luc)});
+async function cham(id,loai){const luc=Date.now(),giu=()=>{ghiCho(docCho().concat({ai:D.ten,id,loai,luc}));dapCho()};
+ if(choGui().length){giu();guiCho();return 0}
+ try{const r=await Promise.race([api("chamGio",id,loai),new Promise((_,no)=>setTimeout(()=>{const x=new Error("");x.mang=1;no(x)},15000))]);D.cham[id]=r;return 1}catch(e){if(!e.mang||!D)throw e;giu();return 0}}
+let dangGui=false;
+async function guiCho(){if(dangGui||!D||!choGui().length)return;dangGui=true;let xg=0;
+ try{for(const x of choGui()){try{const r=await api("chamGio",x.id,x.loai,x.luc);D.cham[x.id]=r;xg++}catch(e){if(e.mang||!D)break;bao("Giờ "+(x.loai==="den"?"tới":"về")+" "+gioMay(x.luc).slice(-5)+" chưa ghi được: "+loi(e),9000)}
+  ghiCho(docCho().filter(y=>!(y.ai===x.ai&&y.id===x.id&&y.loai===x.loai)))}}finally{dangGui=false}
+ if(D){dapCho();nhoLai();if(xg)bao("Có mạng rồi, đã gửi giờ của bạn");if(!$("dlg").open&&(cur==="nha"||cur==="lich"))veLai()}}
+addEventListener("online",()=>guiCho());setInterval(()=>{if(!document.hidden)guiCho()},30000);
+function moSua(id){const e=D.sk.find(x=>x.id===id),c=D.cham[id]||{};if(choGui().some(x=>x.id===id))return bao("Giờ này đang chờ mạng để gửi, có mạng rồi sửa nhé.");
+ $("dt").textContent="Sửa giờ";$("db").innerHTML='<form id="fs"><p class="mut" style="margin-bottom:12px">'+esc(e.ten)+", "+esc(e.thu)+" "+dm(e.ngay)+'. Quản lý sẽ được báo khi bạn sửa.</p><div class="fm"><label>Giờ tới<input type="time" name="den" value="'+esc((c.den||"").slice(-5))+'"></label><label>Giờ về<input type="time" name="ve" value="'+esc((c.ve||"").slice(-5))+'"></label></div><p class="sm mut" style="margin-top:8px">Chưa về thì để trống giờ về.</p><div class="row" style="margin-top:16px"><button class="pri" style="flex:1 0 100%">Lưu giờ</button>'+(c.den?'<button type="button" data-xoa-gio style="flex:1">Xoá, tôi chưa tới</button>':"")+'<button type="button" data-dong>Đóng</button></div></form>';
+ const f=$("fs"),luu=(b,den,ve)=>ban(b,async()=>{D.cham[id]=await api("suaGio",id,den,ve);nhoLai();$("dlg").close();veLai();bao(den?"Đã sửa giờ":"Đã xoá giờ")}),x=f.querySelector("[data-xoa-gio]");
+ f.onsubmit=ev=>{ev.preventDefault();const d=f.elements.den.value;if(!d)return bao("Ghi giờ tới nhé");luu(f.querySelector(".pri"),d,f.elements.ve.value)};if(x)x.onclick=()=>luu(x,"","");$("dlg").showModal()}
 function veNha(){const s=caToi(),e=s[0],h=canHoi(),t=new Date(),ban=e&&e.cu.filter(n=>n!==D.ten),tenGoi=D.ten.toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase());
  const nhac=D.khoaTb&&!kho.get("may")&&!kho.get("tatTb")?theTb():"";
  trang(dau((t.getHours()<11?"Chào buổi sáng, ":t.getHours()<18?"Chào ":"Chào buổi tối, ")+esc(tenGoi),"Hôm nay "+dmy(nay()),'<button data-tai>Tải lại</button>')+nhac
  +(e?'<div class="hero"><div><div class="when">'+khi(e.ngay)+", "+esc(e.thu)+" "+dm(e.ngay)+"</div><h2>"+esc(e.ten)+"</h2></div><dl><div><dt>Có mặt lúc</dt><dd>"+esc(gioSk(e))+"</dd></div><div><dt>Địa điểm</dt><dd>"+esc(e.noi||"Chưa có")+"</dd></div><div><dt>Đi cùng</dt><dd>"+esc(ban.join(", ")||"Một mình bạn")+"</dd></div>"+(e.ghi?"<div><dt>Ghi chú</dt><dd>"+soDt(e.ghi)+"</dd></div>":"")+"</dl>"+nutGio(e)
-  +'<div class="row">'+(e.noi?'<a class="btn" href="'+U.map+encodeURIComponent(e.noi)+'">Chỉ đường</a>':"")+'<button data-sk="'+esc(e.id)+'">Việc cần làm</button><button data-bao="'+esc(e.id)+'">Báo quản lý</button></div></div>'
+  +'<div class="row">'+(chuaNhan().includes(e)?'<button class="'+(cach(e.ngay)?"y":"")+'" data-nhan="'+esc(e.id)+'">Nhận ca này</button>':"")+(e.noi?'<a class="btn" href="'+U.map+encodeURIComponent(e.noi)+'">Chỉ đường</a>':"")+'<button data-sk="'+esc(e.id)+'">Việc cần làm</button><button data-bao="'+esc(e.id)+'">Báo quản lý</button></div></div>'
   :'<div class="card"><h2>Bạn chưa có ca nào được chốt</h2><p class="mut">Trả lời các ca bên dưới, quản lý chốt là hiện ở đây.</p></div>')
  +'<div class="two"><div class="card"><h2>'+(h.length?"Bạn đi được ca nào?":"Trả lời ca")+"</h2>"+(h.map(x=>'<div class="hoi"><b>'+esc(x.ten)+'</b><p class="sm mut">'+esc(x.thu)+" "+dm(x.ngay)+", "+esc(x.den?gioSk(x):"chưa có giờ")+(x.noi?". "+esc(x.noi):"")+"</p>"+traLoi(x)+"</div>").join("")||'<p class="empty">Bạn đã trả lời hết các ca.</p>')+"</div>"
- +(s.length>1?'<div class="card"><h2>Ca tiếp theo của bạn</h2>'+s.slice(1,6).map(x=>'<button class="al" data-sk="'+esc(x.id)+'"><span><b>'+esc(x.ten)+'</b><span class="mut sm">'+esc(x.thu)+" "+dm(x.ngay)+", "+esc(x.den||"chưa có giờ")+"</span></span>"+ic("di")+"</button>").join("")+"</div>":"")+"</div>")}
+ +(s.length>1?'<div class="card"><h2>Ca tiếp theo của bạn</h2>'+s.slice(1,6).map(x=>'<button class="al" data-sk="'+esc(x.id)+'"><span><b>'+esc(x.ten)+'</b><span class="mut sm">'+esc(x.thu)+" "+dm(x.ngay)+", "+esc(x.den||"chưa có giờ")+(chuaNhan().includes(x)?". <b style='display:inline;color:var(--warn)'>Chưa nhận ca</b>":"")+"</span></span>"+ic("di")+"</button>").join("")+"</div>":"")+"</div>")}
 
 /* ---------- lịch ca ---------- */
 function veLich(){const l=xep(D.sk.filter(e=>cach(e.ngay)>=0||e.toi));
  trang(dau("Lịch ca","Bấm vào từng ca để trả lời và xem việc cần làm")+(l.map(e=>'<details class="ev" data-id="'+esc(e.id)+'"'+(moSk===e.id?" open":"")+'><summary><span class="d num"><b>'+e.ngay.slice(8)+"</b><span>Th"+(+e.ngay.slice(5,7))+" "+esc(e.thu)+'</span></span><span class="t"><b>'+esc(e.ten)+'</b><span class="mut sm">'+esc(e.den||"chưa có giờ")+(e.di?", "+esc(e.di):"")+"</span></span>"+pill(e)+'</summary><div class="in">'+(moSk===e.id?chiTiet(e):"")+"</div></details>").join("")||'<div class="card"><p class="empty">Chưa có ca nào sắp tới.</p></div>'))}
 function chiTiet(e){const v=D.viec[e.id]||{},vs=viecSk(),c=D.cham[e.id]||{};
- return '<dl class="kv"><dt>Có mặt lúc</dt><dd>'+esc(gioSk(e))+"</dd><dt>Địa điểm</dt><dd>"+esc(e.noi||"Chưa có")+"</dd><dt>Người đi</dt><dd>"+esc(e.di||"Chưa chốt")+"</dd>"+(e.ok.length&&!e.cu.length?"<dt>Báo đi được</dt><dd>"+esc(e.ok.join(", "))+"</dd>":"")+(e.ghi?"<dt>Ghi chú</dt><dd>"+soDt(e.ghi)+"</dd>":"")+(c.den?"<dt>Giờ của bạn</dt><dd>Tới "+esc(c.den.slice(-5))+(c.ve?", về "+esc(c.ve.slice(-5)):"")+"</dd>":"")+"</dl>"
- +(con(e)?traLoi(e):"")+'<div class="row" style="margin-top:12px">'+(e.noi?'<a class="btn" href="'+U.map+encodeURIComponent(e.noi)+'">Chỉ đường</a>':"")+(lichG(e)&&!e.huy?'<a class="btn" href="'+esc(lichG(e))+'">Thêm vào Google Calendar</a>':"")+'<button data-bao="'+esc(e.id)+'">Báo quản lý</button></div>'
- +(!e.huy&&(e.toi||diDuoc(e))?'<div style="margin-top:20px"><b>Việc cần làm</b><p class="sm mut">Cả nhóm tick chung, ai làm xong thì tick.</p>'+vs.map(m=>'<p class="moc">'+m[0]+"</p>"+m[1].map(x=>'<label class="ck"><input type="checkbox" data-viec="'+x[0]+'"'+(v[x[0]]?" checked":"")+"><span>"+x[1]+(x[2]?"<small>"+x[2]+"</small>":"")+"</span></label>").join("")).join("")+"</div>":"")}
+ return '<dl class="kv"><dt>Có mặt lúc</dt><dd>'+esc(gioSk(e))+"</dd><dt>Địa điểm</dt><dd>"+esc(e.noi||"Chưa có")+"</dd><dt>Người đi</dt><dd>"+esc(e.di||"Chưa chốt")+"</dd>"+(e.ok.length&&!e.cu.length?"<dt>Báo đi được</dt><dd>"+esc(e.ok.join(", "))+"</dd>":"")+(e.ghi?"<dt>Ghi chú</dt><dd>"+soDt(e.ghi)+"</dd>":"")+(c.den&&!nutGio(e)?"<dt>Giờ của bạn</dt><dd>Tới "+esc(c.den.slice(-5))+(c.ve?", về "+esc(c.ve.slice(-5)):"")+"</dd>":"")+"</dl>"
+ +nutGio(e)+(con(e)&&!c.den?traLoi(e):"")+'<div class="row" style="margin-top:12px">'+(e.noi?'<a class="btn" href="'+U.map+encodeURIComponent(e.noi)+'">Chỉ đường</a>':"")+(lichG(e)&&!e.huy?'<a class="btn" href="'+esc(lichG(e))+'">Thêm vào Google Calendar</a>':"")+'<button data-bao="'+esc(e.id)+'">Báo quản lý</button></div>'
+ +(!e.huy&&(e.toi||diDuoc(e))?'<div style="margin-top:20px"><b>Việc cần làm</b><p class="sm mut">Cả nhóm tick chung, ai làm xong thì tick. Cách làm có trong Cẩm nang.</p>'+vs.map(m=>'<p class="moc">'+m[0]+"</p>"+m[1].map(x=>'<label class="ck"><input type="checkbox" data-viec="'+x[0]+'"'+(v[x[0]]?" checked":"")+"><span>"+x[1]+(x[2]?"<small>"+x[2]+"</small>":"")+"</span></label>").join("")).join("")+'<button data-go="sach" style="margin-top:10px">Mở Cẩm nang</button></div>':"")}
+
+/* ---------- công của tôi ---------- */
+const tenTh=m=>+m.slice(5)+"/"+m.slice(0,4);
+async function veCong(){if(!CG){try{CG=JSON.parse(kho.get("cong")||"null")}catch(e){}}
+ CG?bangCong():trang(dau("Công của tôi")+'<p class="empty">Đang lấy số công…</p>');
+ try{const m=await api("layCong"),cu=JSON.stringify(CG);CG=m;kho.set("cong",JSON.stringify(m));if(cur==="cong"&&cu!==JSON.stringify(m)&&!$("dlg").open){const y=main.scrollTop;bangCong();main.scrollTop=y}}
+ catch(e){if(!D||cur!=="cong")return;CG?bao("Đang xem số cũ: "+loi(e),6000):trang(dau("Công của tôi",'','<button data-go="cong">Thử lại</button>')+'<div class="card"><p>'+esc(loi(e))+"</p></div>")}}
+function bangCong(){const T={},th=m=>T[m]=T[m]||{ca:[],tien:0,gio:0,tra:0},biet=!!CG.tra,sum=k=>Object.values(T).reduce((a,t)=>a+k(t),0);
+ CG.ca.forEach(x=>{const t=th(x.ngay.slice(0,7));t.ca.push(x);t.tien+=x.tien;t.gio+=x.gio});(CG.tra||[]).forEach(x=>th(x.ngay.slice(0,7)).tra+=x.tien);
+ const ms=Object.keys(T).sort().reverse(),con=sum(t=>Math.max(0,t.tien-t.tra));
+ trang(dau("Công của tôi","Các ca bạn đã làm")+'<div class="card num"><dl class="kpi hai"><div class="w"><dt>'+(biet?"Bạn còn được nhận":"Tổng tiền công")+'</dt><dd class="lon">'+vn(biet?con:sum(t=>t.tien))+"</dd></div><div><dt>Số ca</dt><dd>"+CG.ca.length+"</dd></div><div><dt>Số giờ</dt><dd>"+(Math.round(sum(t=>t.gio)*100)/100).toLocaleString("vi-VN")+"</dd></div></dl>"+(biet?"":'<p class="sm mut" style="margin-top:10px">Chưa đọc được phần đã trả.</p>')+"</div>"
+ +(ms.map(m=>{const t=T[m],c=t.tien-t.tra;return '<div class="card num"><div class="dau"><h2>Tháng '+tenTh(m)+"</h2>"+(!biet||!t.tien&&!t.tra?"":c>0?'<span class="pill wa">Còn '+vn(c)+"</span>":'<span class="pill ok">Đã trả đủ</span>')+'</div><p class="sm mut" style="margin-bottom:6px">'+t.ca.length+" ca, "+h1(t.gio)+", "+vn(t.tien)+(t.tra?". Đã trả "+vn(t.tra):"")+"</p>"
+  +t.ca.sort((a,b)=>b.ngay.localeCompare(a.ngay)).map(x=>'<div class="lg"><div><b>'+esc(x.ten)+'</b><p class="sm mut">'+dm(x.ngay)+", "+(x.gio?h1(x.gio):"chưa có giờ, quản lý sẽ bổ sung")+(/dự kiến.*–/.test(x.ghi)?"<br>"+esc(x.ghi):"")+"</p></div><b>"+vn(x.tien)+"</b></div>").join("")+"</div>"}).join("")||'<div class="card"><p class="empty">Bạn chưa có ca nào đã làm.</p></div>')
+ +'<div class="card"><p class="mut" style="margin-bottom:12px">Công tính theo giờ trong lịch. Hôm nào làm khác giờ, quản lý sửa lại.</p><button data-bao="" data-loai="Công chưa đúng">Công chưa đúng? Báo quản lý</button></div>')}
 
 /* ---------- thông báo, tài khoản ---------- */
 function veTb(){const cu=kho.get("daDoc")||"";
  trang(dau("Thông báo")+'<div class="card">'+(D.tb.map(t=>'<button class="tb1'+(t.id>cu?" moi":"")+'"'+(D.sk.some(e=>e.id===t.sk)?' data-sk="'+esc(t.sk)+'"':"")+"><b>"+esc(t.td)+"</b><span>"+esc(t.nd)+'</span><br><span class="mut sm">'+esc(t.luc)+"</span></button>").join("")||'<p class="empty">Chưa có thông báo nào.</p>')+"</div>");
  if(D.tb[0])kho.set("daDoc",D.tb[0].id)}
-function veToi(){trang(dau("Tài khoản","Bạn đang dùng tên "+esc(D.ten))+(theTb()||"")+'<div class="card"><h2>Đưa app ra màn hình chính</h2><p class="mut">Android: mở bằng Chrome, bấm ⋮ rồi “Thêm vào màn hình chính”. iPhone: mở bằng Safari, bấm nút Chia sẻ rồi “Thêm vào MH chính”.</p></div><div class="card"><h2>Đổi máy hoặc quên PIN</h2><p class="mut" style="margin-bottom:12px">Nhắn quản lý tạo PIN mới. Máy cũ sẽ tự thoát.</p><button data-khoa>'+ic("khoa")+"Thoát khỏi máy này</button></div>")}
-function moBao(id){const l=xep(D.sk.filter(e=>cach(e.ngay)>=-1&&!e.huy));
- $("dt").textContent="Báo quản lý";$("db").innerHTML='<form id="fb2"><div class="fm"><label class="w">Ca<select name="sk"><option value="">Không gắn với ca nào</option>'+l.map(e=>'<option value="'+esc(e.id)+'"'+(e.id===id?" selected":"")+">"+dm(e.ngay)+" "+esc(e.ten)+"</option>").join("")+'</select></label><label class="w">Chuyện gì<select name="loai">'+D.loaiBao.map(x=>"<option>"+esc(x)+"</option>").join("")+'</select></label><label class="w">Ghi thêm<textarea name="nd" maxlength="300" placeholder="Muộn 15 phút vì tắc đường"></textarea></label></div><div class="row" style="margin-top:14px"><button class="pri" style="flex:1">Gửi quản lý</button><button type="button" data-dong>Đóng</button></div></form>';
+function veToi(){trang(dau("Tài khoản","Bạn đang dùng tên "+esc(D.ten))+(theTb()||"")+'<div class="card"><h2>Cẩm nang</h2><p class="mut" style="margin-bottom:12px">Cách lắp máy, xử lý sự cố, dọn đồ.</p><button data-go="sach">Mở Cẩm nang</button></div><div class="card"><h2>Đưa app ra màn hình chính</h2><p class="mut">Android: mở bằng Chrome, bấm ⋮ rồi “Thêm vào màn hình chính”. iPhone: mở bằng Safari, bấm nút Chia sẻ rồi “Thêm vào MH chính”.</p></div><div class="card"><h2>Đổi máy hoặc quên PIN</h2><p class="mut" style="margin-bottom:12px">Nhắn quản lý tạo PIN mới. Máy cũ sẽ tự thoát.</p><button data-khoa>'+ic("khoa")+"Thoát khỏi máy này</button></div>")}
+function moBao(id,loai){const l=xep(D.sk.filter(e=>cach(e.ngay)>=-1&&!e.huy));
+ $("dt").textContent="Báo quản lý";$("db").innerHTML='<form id="fb2"><div class="fm"><label class="w">Ca<select name="sk"><option value="">Không gắn với ca nào</option>'+l.map(e=>'<option value="'+esc(e.id)+'"'+(e.id===id?" selected":"")+">"+dm(e.ngay)+" "+esc(e.ten)+"</option>").join("")+'</select></label><label class="w">Chuyện gì<select name="loai">'+D.loaiBao.map(x=>"<option"+(x===loai?" selected":"")+">"+esc(x)+"</option>").join("")+'</select></label><label class="w">Ghi thêm<textarea name="nd" maxlength="300" placeholder="Muộn 15 phút vì tắc đường"></textarea></label></div><div class="row" style="margin-top:14px"><button class="pri" style="flex:1">Gửi quản lý</button><button type="button" data-dong>Đóng</button></div></form>';
  $("fb2").onsubmit=ev=>{ev.preventDefault();const f=ev.target;ban(f.querySelector(".pri"),async()=>{await api("baoQuanLy",Object.fromEntries(new FormData(f)));$("dlg").close();bao("Đã báo quản lý")})};$("dlg").showModal()}
 
 /* ---------- cẩm nang ---------- */
@@ -284,10 +326,12 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
  else if("tai" in d)ban(b,async()=>{await tai();veLai();bao("Đã lấy dữ liệu mới nhất")});
  else if(d.tl){const s=D.sk.find(x=>x.id===d.id);if(s.tl===d.tl)return;
   const luu=()=>ban(b,async()=>{await api("dangKyCa",s.id,d.tl);s.tl=d.tl;s.ok=s.ok.filter(n=>n!==D.ten).concat(d.tl==="OK"?[D.ten]:[]);nhoLai();setTimeout(veLai);bao(d.tl==="OK"?"Đã báo đi được, chờ quản lý chốt":"Đã báo không đi được")});
-  if(s.toi&&d.tl!=="OK")hoi("Bạn đã được chốt ca này","Báo không đi được thì quản lý phải tìm người khác. Báo luôn chứ?","Báo không đi được",async()=>{await api("dangKyCa",s.id,d.tl);s.tl=d.tl;nhoLai();veLai();bao("Đã báo quản lý")});else luu()}
+  if(s.toi&&d.tl!=="OK")hoi("Bạn đã được chốt ca này","Báo không đi được thì quản lý phải tìm người khác. Báo luôn chứ?","Báo không đi được",async()=>{await api("dangKyCa",s.id,d.tl);s.tl=d.tl;s.nhan=false;nhoLai();veLai();bao("Đã báo quản lý")});else luu()}
+ else if(d.nhan){const s=D.sk.find(x=>x.id===d.nhan);if(s.nhan)return;ban(b,async()=>{await api("nhanCa",s.id);s.nhan=true;s.tl="OK";nhoLai();setTimeout(veLai);bao("Đã báo quản lý là bạn nhận ca")})}
+ else if(d.sua)moSua(d.sua);
  else if(d.gio){const s=D.sk.find(x=>x.id===d.id),g=new Date().toTimeString().slice(0,5),den=d.gio==="den";
-  hoi(den?"Bạn đã tới nơi?":"Bạn về rồi?",(den?"Ghi giờ tới ":"Ghi giờ về ")+g+" cho "+s.ten+". Ghi rồi không sửa được trong app.",den?"Ghi giờ tới":"Ghi giờ về",async()=>{D.cham[s.id]=await api("chamGio",s.id,d.gio);nhoLai();veLai();bao(den?"Đã ghi giờ tới":"Đã ghi giờ về, cảm ơn bạn")})}
- else if("bao" in d)moBao(d.bao);
+  hoi(den?"Bạn đã tới nơi?":"Bạn về rồi?",(den?"Ghi giờ tới ":"Ghi giờ về ")+g+" cho "+s.ten+". Bấm nhầm thì sửa lại được.",den?"Ghi giờ tới":"Ghi giờ về",async()=>{const co=await cham(s.id,d.gio);nhoLai();veLai();bao(!co?"Đang mất mạng. Đã lưu trên máy, có mạng app tự gửi.":den?"Đã ghi giờ tới":"Đã ghi giờ về, cảm ơn bạn",co?0:6000)})}
+ else if("bao" in d)moBao(d.bao,d.loai);
  else if(d.sk){moSk=d.sk;di("lich");const el=main.querySelector("details[open]");if(el)el.scrollIntoView({block:"start"})}
  else if(d.chGo)main.querySelector('.doc section[data-ch="'+d.chGo+'"]').scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
  else if("bo" in d){kho.set("tick",null);main.querySelectorAll("[data-ck]").forEach(c=>c.checked=false);bao("Đã bỏ hết dấu tick")}});
@@ -299,13 +343,14 @@ document.addEventListener("toggle",e=>{const d=e.target;if(!d.matches||!d.matche
 
 /* ---------- khoá ---------- */
 function manKhoa(t,s,nhap){$("app").hidden=true;$("lock").hidden=false;$("lt").textContent=t;$("ls").textContent=s;$("p1").hidden=$("lb").hidden=!nhap;$("p1").value="";if(nhap)$("p1").focus()}
-async function khoaLai(l){if($("dlg").open)$("dlg").close();D=null;cam=null;main.textContent="";for(const k of["nho","sach","may","daDoc"])kho.set(k,null);quenSw();$("le").textContent=l||"";manKhoa("App nhân viên","Nhập PIN quản lý gửi riêng cho bạn",true)}
+async function khoaLai(l){if($("dlg").open)$("dlg").close();D=null;cam=null;CG=null;main.textContent="";for(const k of["nho","sach","may","daDoc","cong"])kho.set(k,null);quenSw();$("le").textContent=l||"";manKhoa("App nhân viên","Nhập PIN quản lý gửi riêng cho bạn. Chỉ nhập một lần trên máy này.",true)}
 $("lf").onsubmit=async e=>{e.preventDefault();const p=$("p1").value.trim(),b=$("lb");if(b.disabled||b.hidden||!p)return;$("le").textContent="";
  b.disabled=true;b.textContent="Đang kiểm tra…";try{tok=await goi("dangNhapNv",p);kho.set("tok",tok);await tai();hien()}catch(x){$("le").textContent=loi(x)}finally{b.disabled=false;b.textContent="Mở khoá"}};
 function nhoLai(){kho.set("nho",JSON.stringify(D))}
-function nhan(m){m.sk.forEach(e=>e.di=e.cu.join(", "));D=m;luc=Date.now()}
-function hien(){$("lock").hidden=true;$("app").hidden=false;di(kho.get("muc")||"nha")}
-async function tai(){const v=sua,m=await api("layDuLieuNv");if(sua!==v&&D)return;nhan(m);nhoLai();nhoSw("tok",tok);if(D.tb[0])nhoSw("cuoi",D.tb[0].id);if(!kho.get("tatTb"))noiMay().catch(()=>{})}
+function nhan(m){m.sk.forEach(e=>e.di=e.cu.join(", "));D=m;luc=Date.now();dapCho()}
+/* Xin trình duyệt đừng tự dọn mã đăng nhập khi máy đầy */
+function hien(){if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});$("lock").hidden=true;$("app").hidden=false;di(kho.get("muc")||"nha")}
+async function tai(){const v=sua,m=await api("layDuLieuNv");if(sua!==v&&D)return;nhan(m);nhoLai();nhoSw("tok",tok);if(D.tb[0])nhoSw("cuoi",D.tb[0].id);if(!kho.get("tatTb"))noiMay().catch(()=>{});guiCho()}
 /* Lấy bản mới ở phía sau; đang gõ hay đang mở hộp thoại thì để yên */
 async function ngam(){const cu=JSON.stringify(D);await tai();const a=document.activeElement;if(D&&JSON.stringify(D)!==cu&&!$("dlg").open&&!(a&&main.contains(a)&&a.matches("input,textarea,select"))&&cur!=="sach")veLai()}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&D&&Date.now()-luc>6e4)ngam().catch(()=>{})});

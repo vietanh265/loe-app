@@ -81,6 +81,8 @@ details.ev>summary::-webkit-details-marker{display:none}
 .fm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.fm label{font-size:14px;color:var(--mut);display:grid;gap:4px}.fm .w{grid-column:1/-1}
 .kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;margin:0}.kpi dt{font-size:14px;color:var(--mut)}.kpi dd{margin:0;font-size:24px;font-weight:800;letter-spacing:-.01em}.kpi.hai{grid-template-columns:repeat(2,minmax(0,1fr))}:is(.hai,.hero dl)>.w{grid-column:1/-1}.kpi dd.lon{font-size:32px;line-height:1.25}
 .tb{overflow-x:auto;margin:10px 0}table{width:100%;border-collapse:collapse;font-size:15px}th{font-size:13px;color:var(--mut);font-weight:600;text-align:left}td,th{padding:10px 12px 10px 0;border-bottom:1px solid var(--hair);vertical-align:top}.r{text-align:right}tr:last-child td{border-bottom:0}
+.tt{padding:0}.tt label{display:grid;place-items:center;min-height:48px;min-width:52px;cursor:pointer}.tt input:disabled{opacity:.45;cursor:default}
+.goi{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.goi button{min-height:44px;padding:0 14px;font-size:15px}.goi .on{background:var(--pri);color:var(--on-pri)}
 .empty{color:var(--mut);padding:18px 0}
 
 .hb{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
@@ -171,7 +173,7 @@ const ban=async(b,fn)=>{if(b.disabled)return;const t=b.innerHTML;b.disabled=true
 const hoi=(t,s,nut,fn)=>{$("dt").textContent=t;$("db").innerHTML='<p class="mut">'+esc(s)+'</p><div class="row" style="margin-top:16px"><button class="pri" id="co" style="flex:1">'+esc(nut)+"</button><button data-dong>Thôi</button></div>";$("co").onclick=e=>ban(e.currentTarget,async()=>{await fn();$("dlg").close()});$("dlg").showModal()};
 
 /* ---------- tính toán ---------- */
-const song=e=>!kd(e.tt).includes("huy"),xong=e=>kd(e.tt).includes("xong"),choCoc=e=>kd(e.tt).includes("cho coc");
+const song=e=>!kd(e.tt).includes("huy"),xong=e=>kd(e.tt).includes("xong"),choCoc=e=>kd(e.tt).includes("cho coc")&&!D.tien.sk.some(x=>x.da&&x.ma===e.id);
 const sapToi=()=>D.sk.filter(e=>song(e)&&!xong(e)&&e.ngay&&cach(e.ngay)>=0).sort((a,b)=>a.ngay.localeCompare(b.ngay)||a.den.localeCompare(b.den));
 const dem=e=>Object.keys(D.viec[e.id]||{}).filter(k=>VIEC.some(m=>m[1].some(v=>v[0]===k))).length;
 function canhBao(){const o=[],s=sapToi();
@@ -203,15 +205,20 @@ function veKhung(k,ten){if(main.querySelector("[data-khung="+k+"]"))return;const
 
 /* ---------- tổng quan ---------- */
 /* Tháng đang xem dùng chung cho Tổng quan và Công & doanh thu */
-function oThang(){const t=nay().slice(0,7),ms=[...new Set([t,...[...D.tien.sk,...D.tien.luong].map(x=>x.ngay.slice(0,7))])].sort().reverse();if(!ms.includes(thang))thang=t;
+function oThang(){const t=nay().slice(0,7),ms=[...new Set([t,...[...D.tien.sk,...D.tien.luong,...chiChung()].map(x=>x.ngay.slice(0,7))])].sort().reverse();if(!ms.includes(thang))thang=t;
  return '<select id="th" aria-label="Chọn tháng" style="width:auto;background-color:var(--card)">'+ms.map(m=>'<option value="'+m+'"'+(m===thang?" selected":"")+">Tháng "+tenTh(m)+"</option>").join("")+"</select>"}
 const tenTh=m=>+m.slice(5)+"/"+m.slice(0,4);
-function soThang(){const s=D.tien.sk.filter(x=>x.ngay.startsWith(thang)&&song(x)),sum=k=>s.reduce((a,x)=>a+x[k],0);return {s,sum}}
+/* Khoản chi không thuộc sự kiện nào. Dữ liệu lưu từ bản cũ chưa có phần này. */
+const chiChung=()=>(D.tien.chi||[]).filter(c=>!c.ten&&c.ngay);
+/* no: khách còn phải trả, đã trừ cọc theo 9698. null là chưa biết. */
+const conNo=x=>x.da?0:Math.max(0,x.thu-x.coc);
+function soThang(){const s=D.tien.sk.filter(x=>x.ngay.startsWith(thang)&&song(x)),cg=chiChung().filter(c=>c.ngay.startsWith(thang)),chung=cg.reduce((a,c)=>a+c.tien,0),cong=k=>s.reduce((a,x)=>a+x[k],0);
+ const sum=k=>cong(k)+(k==="phi"?chung:k==="lai"?-chung:0),no=s.every(x=>typeof x.coc==="number")?s.reduce((a,x)=>a+conNo(x),0):null;return {s,sum,no,cg}}
 /* Công và tiền còn phải trả theo từng tháng, từng người, tính như tab Bảng lương. tra=null là chưa đọc được phần đã trả. */
 function luongThang(){const o={},ghi=(ngay,ai)=>{const m=ngay.slice(0,7),k=m+"|"+ai;return o[k]=o[k]||{m,ai,ca:0,gio:0,tien:0,tra:0}};
  D.tien.luong.forEach(x=>{const r=ghi(x.ngay,x.ai);r.ca++;r.gio+=x.gio;r.tien+=x.tien});(D.tien.tra||[]).forEach(x=>{ghi(x.ngay,x.ai).tra+=x.tien});
  return Object.values(o).filter(r=>r.tien||r.tra||D.nhanSu.includes(r.ai)).map(r=>({...r,con:r.tien-r.tra}))}
-function veNha(){const s=sapToi(),e=s[0],cb=canhBao(),chon=oThang(),{sum}=soThang(),cong=sum("cong"),phi=sum("phi"),biet=!!D.tien.tra;
+function veNha(){const s=sapToi(),e=s[0],cb=canhBao(),chon=oThang(),{sum,no}=soThang(),cong=sum("cong"),phi=sum("phi"),biet=!!D.tien.tra;
  const L=luongThang(),ng=L.filter(r=>r.m===thang).sort((a,b)=>b.con-a.con||b.tien-a.tien),cu=biet?L.filter(r=>r.m<thang&&r.con>0).sort((a,b)=>b.m.localeCompare(a.m)):[],tong=ng.reduce((a,r)=>a+Math.max(0,r.con),0);
  const thieu=D.sk.filter(x=>song(x)&&x.ngay.startsWith(thang)&&cach(x.ngay)<0&&!x.di).length,dong=x=>'<button class="al" data-sk="'+esc(x.id)+'"><span><b>'+esc(x.ten)+'</b><span class="mut sm">'+esc(x.thu)+" "+dm(x.ngay)+", "+esc(x.den||"chưa có giờ")+". "+esc(x.di||"Chưa chốt người")+"</span></span>"+ic("di")+"</button>";
  trang(dau("Tổng quan","Hôm nay "+dmy(nay()),'<button data-tai>Tải lại dữ liệu</button>')
@@ -219,7 +226,7 @@ function veNha(){const s=sapToi(),e=s[0],cb=canhBao(),chon=oThang(),{sum}=soThan
  +'<div class="two tq">'+(e?'<div class="hero"><div><div class="when">'+khi(e.ngay)+", "+esc(e.thu)+" "+dm(e.ngay)+"</div><h2>"+esc(e.ten)+"</h2></div><dl><div><dt>Có mặt lúc</dt><dd>"+esc(gioSk(e))+"</dd></div><div><dt>Người đi</dt><dd>"+esc(e.di||"Chưa chốt")+'</dd></div><div class="w"><dt>Địa điểm</dt><dd>'+esc(e.noi||"Chưa có")+'</dd></div></dl><div class="row"><button class="y" data-sk="'+esc(e.id)+'">Xem chi tiết</button>'+nutChot(e)+(e.noi?'<a class="btn" href="'+U.map+encodeURIComponent(e.noi)+'">Chỉ đường</a>':"")+"</div></div>":"")
  +'<div class="card"><div class="dau"><h2>Lịch sắp tới</h2>'+(e?"<button data-toi>Xem cả "+s.length+" lịch</button>":"")+"</div>"+(s.slice(1,4).map(dong).join("")||'<p class="empty">'+(e?"Không còn lịch nào khác.":"Chưa có sự kiện nào sắp tới.")+"</p>")+"</div></div>"
  +'<div class="hd" style="margin:12px 0 12px"><h2 class="to">Thu chi và công</h2>'+chon+"</div>"
- +'<div class="two tq"><div class="card"><dl class="kpi hai num"><div class="w"><dt>Doanh thu</dt><dd class="lon">'+vn(sum("thu"))+'</dd><p class="sm mut">Theo giá trị đơn, gồm cả tiền khách chưa trả</p></div><div><dt>Chi phí</dt><dd>'+vn(cong+phi)+'</dd><p class="sm mut">Tiền công '+vn(cong)+"<br>Chi phí khác "+vn(phi)+"</p></div><div><dt>Lợi nhuận</dt><dd>"+vn(sum("lai"))+'</dd></div></dl><button data-go="cong" style="width:100%;margin-top:18px">Xem từng sự kiện</button></div>'
+ +'<div class="two tq"><div class="card"><dl class="kpi hai num"><div class="w"><dt>Doanh thu</dt><dd class="lon">'+vn(sum("thu"))+'</dd><p class="sm mut">'+(no==null?"Theo giá trị đơn, gồm cả tiền khách chưa trả":no?"Khách còn phải trả <b>"+vn(no)+"</b>":sum("thu")?"Khách đã trả đủ":"Tháng này chưa có đơn")+'</p></div><div><dt>Chi phí</dt><dd>'+vn(cong+phi)+'</dd><p class="sm mut">Tiền công '+vn(cong)+"<br>Chi phí khác "+vn(phi)+"</p></div><div><dt>Lợi nhuận</dt><dd>"+vn(sum("lai"))+'</dd></div></dl><div class="row" style="margin-top:18px"><button data-chi style="flex:1">Thêm chi phí</button><button data-go="cong" style="flex:1">Xem từng sự kiện</button></div></div>'
  +'<div class="card num"><div class="dau"><h2>'+(biet?"Phải trả tháng ":"Tiền công tháng ")+(+thang.slice(5))+'</h2>'+(biet?'<b class="lon">'+vn(tong)+"</b>":"")+"</div>"
  +(ng.map(r=>'<div class="lg"><div><b>'+esc(r.ai)+'</b><p class="sm mut">'+r.ca+" ca, "+h1(r.gio)+(biet&&r.tra?". Công "+vn(r.tien)+", đã trả "+vn(r.tra):"")+"</p></div>"+(!biet?"<b>"+vn(r.tien)+"</b>":r.con>0?"<b>"+vn(r.con)+"</b>":r.con<0?'<span class="pill wa">Trả dư '+vn(-r.con)+"</span>":r.tien?'<span class="pill ok">Đã trả đủ</span>':'<span class="pill">Chưa có tiền công</span>')+"</div>").join("")||'<p class="empty">Tháng này chưa ai có công.</p>')
  +(cu.length?'<p class="moc">Tháng cũ chưa trả</p>'+cu.map(r=>'<div class="lg"><div><b>'+esc(r.ai)+'</b><p class="sm mut">Tháng '+tenTh(r.m)+", "+r.ca+" ca</p></div><b>"+vn(r.con)+"</b></div>").join(""):"")
@@ -270,18 +277,40 @@ function veKhach(){const mo=D.khach.filter(k=>k.tt===D.ttKhach[0]).length;
 function veDsKhach(){$("kh").innerHTML=D.khach.map(k=>'<div style="padding:12px 0;border-top:1px solid var(--hair)"><div class="row" style="justify-content:space-between"><b>'+esc(k.ten||"Chưa có tên")+"</b>"+('<select data-kh="'+esc(k.id)+'" aria-label="Trạng thái của '+esc(k.ten||k.sdt)+'" style="width:auto;min-height:40px;font-size:15px">'+D.ttKhach.map(t=>"<option"+(t===k.tt?" selected":"")+">"+t+"</option>").join("")+"</select>")+"</div>"+(k.sdt?'<a href="tel:'+esc(k.sdt.replace(/[^\d+]/g,""))+'" target="_self" style="color:var(--pri);font-weight:600">'+esc(k.sdt)+"</a>":"")+'<p class="sm mut">'+esc([k.ngay&&"Dự kiến "+k.ngay,k.ghi,k.luc].filter(Boolean).join(". "))+"</p></div>").join("")||'<p class="empty">Chưa có khách nào. Ai hỏi thuê booth thì ghi tên và số vào phần “Ghi khách mới”.</p>'}
 
 /* ---------- công & doanh thu ---------- */
-function veCong(){const T=D.tien,chon=oThang(),{s,sum}=soThang(),ng={};T.luong.filter(x=>x.ngay.startsWith(thang)).forEach(x=>{const o=ng[x.ai]=ng[x.ai]||{ca:0,gio:0,tien:0};o.ca++;o.gio+=x.gio;o.tien+=x.tien});
- const opt=(a)=>a.map(x=>"<option>"+esc(x)+"</option>").join(""),ten=[...new Set(D.sk.filter(song).sort((a,b)=>b.ngay.localeCompare(a.ngay)).filter(e=>!e.ngay||cach(e.ngay)<=0).map(e=>e.ten))],tatCa=[...new Set(D.sk.filter(song).map(e=>e.ten))];
+function veCong(){const T=D.tien,chon=oThang(),ng={};T.luong.filter(x=>x.ngay.startsWith(thang)).forEach(x=>{const o=ng[x.ai]=ng[x.ai]||{ca:0,gio:0,tien:0};o.ca++;o.gio+=x.gio;o.tien+=x.tien});
+ const opt=(a)=>a.map(x=>"<option>"+esc(x)+"</option>").join(""),ten=[...new Set(D.sk.filter(song).sort((a,b)=>b.ngay.localeCompare(a.ngay)).filter(e=>!e.ngay||cach(e.ngay)<=0).map(e=>e.ten))];
  trang(dau("Công & doanh thu","Số liệu lấy từ Sheet Dashboard",chon)
- +'<div class="card"><dl class="kpi num"><div><dt>Doanh thu</dt><dd>'+vn(sum("thu"))+"</dd></div><div><dt>Tiền công</dt><dd>"+vn(sum("cong"))+"</dd></div><div><dt>Chi phí khác</dt><dd>"+vn(sum("phi"))+"</dd></div><div><dt>Lợi nhuận</dt><dd>"+vn(sum("lai"))+"</dd></div><div><dt>Tấm in</dt><dd>"+sum("tam").toLocaleString("vi-VN")+"</dd></div></dl></div>"
- +'<div class="two"><div class="card"><h2>Sự kiện trong tháng</h2><div class="tb"><table class="num"><thead><tr><th>Ngày</th><th>Sự kiện</th><th class="r">Doanh thu</th><th class="r">Tấm in</th></tr></thead><tbody>'+(s.map(x=>"<tr><td>"+dm(x.ngay)+"</td><td>"+esc(x.ten)+(x.ghi?'<div class="sm mut">'+esc(x.ghi)+"</div>":"")+'</td><td class="r">'+vn(x.thu)+'</td><td class="r">'+x.tam+"</td></tr>").join("")||'<tr><td colspan="4" class="mut">Chưa có sự kiện nào.</td></tr>')+"</tbody></table></div></div>"
+ +'<div class="card" id="kt"></div>'
+ +'<div class="two"><div class="card" id="bs"></div>'
  +'<div class="card"><h2>Công nhân sự</h2><div class="tb"><table class="num"><thead><tr><th>Tên</th><th class="r">Số ca</th><th class="r">Giờ</th><th class="r">Tiền công</th></tr></thead><tbody>'+(Object.keys(ng).map(k=>"<tr><td>"+esc(k)+'</td><td class="r">'+ng[k].ca+'</td><td class="r">'+(Math.round(ng[k].gio*100)/100).toLocaleString("vi-VN")+'</td><td class="r">'+vn(ng[k].tien)+"</td></tr>").join("")||'<tr><td colspan="4" class="mut">Chưa có công nào.</td></tr>')+'</tbody></table></div><p class="sm mut">Công chỉ tính cho người có tên ở cột “Người đi”.</p></div></div>'
- +'<div class="two"><form class="card" id="fc"><h2>Ghi giờ làm thật</h2><div class="fm"><label class="w">Sự kiện<select name="ten" required><option value="">Chọn sự kiện</option>'+opt(ten)+'</select></label><label>Nhân sự<select name="ai" required><option value="">Chọn người</option>'+opt(D.nhanSu)+'</select></label><label>Số giờ<input name="gio" inputmode="decimal" placeholder="2,5" required autocomplete="off"></label><label class="w">Lý do (nếu có)<select name="lyDo">'+D.lyDo.map(x=>'<option value="'+esc(x)+'">'+(esc(x)||"Đúng giờ, không có lý do")+'</option>').join("")+'</select></label></div><button class="pri" style="width:100%;margin-top:14px">Thêm vào Sheet</button></form>'
- +'<form class="card" id="fp"><h2>Ghi chi phí phát sinh</h2><div class="fm"><label class="w">Sự kiện<select name="ten" required><option value="">Chọn sự kiện</option>'+opt(tatCa)+'</select></label><label>Nội dung<input name="nd" placeholder="Taxi chở máy" required autocomplete="off"></label><label>Số tiền (đ)<input name="tien" inputmode="numeric" placeholder="150000" required autocomplete="off"></label></div><button class="pri" style="width:100%;margin-top:14px">Thêm vào Sheet</button></form></div>'
+ +'<div class="two"><div class="card" id="cp"></div><form class="card" id="fc"><h2>Ghi giờ làm thật</h2><div class="fm"><label class="w">Sự kiện<select name="ten" required><option value="">Chọn sự kiện</option>'+opt(ten)+'</select></label><label>Nhân sự<select name="ai" required><option value="">Chọn người</option>'+opt(D.nhanSu)+'</select></label><label>Số giờ<input name="gio" inputmode="decimal" placeholder="2,5" required autocomplete="off"></label><label class="w">Lý do (nếu có)<select name="lyDo">'+D.lyDo.map(x=>'<option value="'+esc(x)+'">'+(esc(x)||"Đúng giờ, không có lý do")+'</option>').join("")+'</select></label></div><button class="pri" style="width:100%;margin-top:14px">Thêm vào Sheet</button></form></div>'
  +'<div class="card"><h2>Giờ làm đã ghi gần đây</h2><div class="tb"><table class="num"><thead><tr><th>Ngày</th><th>Sự kiện</th><th>Nhân sự</th><th class="r">Giờ</th><th>Lý do</th></tr></thead><tbody>'+(D.cong.slice().reverse().slice(0,12).map(c=>"<tr><td>"+dm(c.ngay)+"</td><td>"+esc(c.ten)+"</td><td>"+esc(c.ai)+'</td><td class="r">'+c.gio.toLocaleString("vi-VN")+"</td><td>"+esc(c.lyDo)+"</td></tr>").join("")||'<tr><td colspan="5" class="mut">Chưa ghi giờ nào.</td></tr>')+"</tbody></table></div></div>");
- $("th").onchange=e=>{thang=e.target.value;veCong()};
- $("fc").onsubmit=ev=>{ev.preventDefault();const f=ev.target,o=Object.fromEntries(new FormData(f)),g=o.gio.trim().replace(",",".");if(!/^\d+(\.\d+)?$/.test(g))return bao("Số giờ ghi dạng 2 hoặc 2,5 nhé");o.gio=g;ban(f.querySelector("button"),async()=>{D.cong=await api("ghiCong",o);veCong();bao("Đã thêm "+o.ai+", "+g.replace(".",",")+" giờ vào Sheet")})};
- $("fp").onsubmit=ev=>{ev.preventDefault();const f=ev.target,o=Object.fromEntries(new FormData(f));o.tien=o.tien.replace(/\D/g,"");ban(f.querySelector("button"),async()=>{D.tien=await api("ghiChiPhi",o);veCong();bao("Đã thêm chi phí "+vn(+o.tien)+" vào Sheet")})}}
+ veTien();$("th").onchange=e=>{thang=e.target.value;veCong()};
+ $("fc").onsubmit=ev=>{ev.preventDefault();const f=ev.target,o=Object.fromEntries(new FormData(f)),g=o.gio.trim().replace(",",".");if(!/^\d+(\.\d+)?$/.test(g))return bao("Số giờ ghi dạng 2 hoặc 2,5 nhé");o.gio=g;ban(f.querySelector("button"),async()=>{D.cong=await api("ghiCong",o);veCong();bao("Đã thêm "+o.ai+", "+g.replace(".",",")+" giờ vào Sheet")})}}
+/* Ba khối tiền vẽ riêng, để tick hay thêm chi phí không xoá mất ô đang gõ dở ở phần ghi giờ */
+function veTien(){if(!$("kt"))return;const {s,sum,no,cg}=soThang(),o=(t,v)=>"<div><dt>"+t+"</dt><dd>"+v+"</dd></div>",chi=D.tien.chi&&[...cg,...D.tien.chi.filter(c=>c.ten&&s.some(x=>x.ten===c.ten))];
+ $("kt").innerHTML='<dl class="kpi num">'+o("Doanh thu",vn(sum("thu")))+(no==null?"":o("Khách còn phải trả",vn(no)))+o("Tiền công",vn(sum("cong")))+o("Chi phí khác",vn(sum("phi")))+o("Lợi nhuận",vn(sum("lai")))+o("Tấm in",sum("tam").toLocaleString("vi-VN"))+"</dl>";
+ $("bs").innerHTML='<h2>Sự kiện trong tháng</h2><div class="tb"><table class="num"><thead><tr><th>Ngày</th><th>Sự kiện</th><th class="r">Doanh thu</th><th style="text-align:center">Đã trả</th></tr></thead><tbody>'+(s.map(x=>"<tr><td>"+dm(x.ngay)+"</td><td>"+esc(x.ten)+'<div class="sm mut">'+[x.ghi,x.tam&&x.tam+" tấm in"].filter(Boolean).map(esc).join("<br>")+'</div></td><td class="r">'+vn(x.thu)+'</td><td class="tt">'+(x.ma?'<label><input type="checkbox" data-tt="'+esc(x.ma)+'" aria-label="Khách đã trả đủ: '+esc(x.ten)+'"'+(x.da?" checked":"")+(ttCho.has(x.ma)?" disabled":"")+"></label>":"")+"</td></tr>").join("")||'<tr><td colspan="4" class="mut">Chưa có sự kiện nào.</td></tr>')+'</tbody></table></div><p class="sm mut">Tick ở đây hoặc đổi trên web 9698 đều được, bên nào đổi sau thì theo bên đó.</p>';
+ $("cp").innerHTML='<div class="dau"><h2>Chi phí khác</h2><button class="pri" data-chi>Thêm chi phí</button></div>'+(chi?chi.map(c=>'<div class="lg"><div><b>'+esc(c.nd||"Không ghi nội dung")+'</b><p class="sm mut">'+(c.ten?esc(c.ten):"Chi chung, "+dm(c.ngay))+'</p></div><b class="num">'+vn(c.tien)+"</b></div>").join("")||'<p class="empty">Tháng này chưa ghi khoản nào.</p>':'<p class="empty">Chưa đọc được danh sách chi phí.</p>')}
+/* Tick là hiện ngay, lưu ở phía sau. Đang lưu nhiều ô thì chờ ô cuối xong mới lấy số chung, để số cũ không đè số mới. */
+const ttCho=new Set();let ttSo=0;
+async function datTt(ma,on){const x=D.tien.sk.find(e=>e.ma===ma);if(!x||ttCho.has(ma))return;const dat=v=>{const e=D&&D.tien.sk.find(e=>e.ma===ma);if(e)e.da=v};
+ const so=ttCho.size?0:++ttSo;if(!so)ttSo++;ttCho.add(ma);dat(on);veTien();let r;
+ try{r=await api("datThanhToan",ma,on);bao(on?"Đã ghi: "+x.ten+" đã trả đủ":"Đã bỏ dấu trả đủ của "+x.ten)}catch(e){dat(!on);bao("Chưa lưu được: "+loi(e),6000)}
+ ttCho.delete(ma);if(!D)return;if(r&&so===ttSo&&!ttCho.size){D.tien=r;nhoLai()}else if(!ttCho.size)lamMoi().then(()=>D&&veTien()).catch(()=>{});
+ const f=document.activeElement===document.body;veTien();if(f){const o=main.querySelector('[data-tt="'+CSS.escape(ma)+'"]');if(o)o.focus({preventScroll:true})}}
+const GOI=["Giấy in","Mực in","Xăng xe","Taxi, đi lại","Gửi xe","Ăn uống","Phụ kiện, đạo cụ","In ấn, bảng biển","Sửa máy","Thuê đồ","Quảng cáo","Phần mềm"];
+function moChi(){const ds=[...new Set(D.sk.filter(song).slice().sort((a,b)=>b.ngay.localeCompare(a.ngay)).map(e=>e.ten))];$("dt").textContent="Thêm chi phí";
+ $("db").innerHTML='<form id="fp"><div class="goi" role="group" aria-label="Khoản hay dùng">'+GOI.map(g=>'<button type="button" data-goi="'+g+'" aria-pressed="false">'+g+'</button>').join("")+'</div><div class="fm"><label class="w">Khoản chi<input name="nd" maxlength="120" placeholder="Chọn ở trên hoặc tự gõ" required autocomplete="off"></label><label>Số tiền (đ)<input name="tien" inputmode="numeric" placeholder="150.000" required autocomplete="off"></label><label id="fn">Ngày chi<input name="ngay" type="date" required value="'+nay()+'"></label><label class="w">Tính vào<select name="ten"><option value="">Chi chung, không theo tiệc</option>'+ds.map(x=>"<option>"+esc(x)+"</option>").join("")+'</select></label></div><div class="row" style="margin-top:16px"><button class="pri" style="flex:1 0 100%">Lưu</button><button data-nua style="flex:1 0 auto">Lưu, thêm khoản nữa</button><button type="button" data-dong>Đóng</button></div></form>';
+ const f=$("fp"),e=f.elements,chon=()=>f.querySelectorAll("[data-goi]").forEach(b=>{const on=b.dataset.goi===e.nd.value.trim();b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+ f.querySelector(".goi").onclick=ev=>{const g=ev.target.dataset.goi;if(g){e.nd.value=g;chon();e.tien.focus()}};e.nd.oninput=chon;
+ e.tien.oninput=()=>{const n=e.tien.value.replace(/\D/g,"").slice(0,9);e.tien.value=n?(+n).toLocaleString("vi-VN"):""};
+ e.ten.onchange=()=>{$("fn").hidden=e.ngay.disabled=!!e.ten.value};
+ f.onsubmit=ev=>{ev.preventDefault();const o=Object.fromEntries(new FormData(f)),nua=ev.submitter&&"nua"in ev.submitter.dataset;o.tien=o.tien.replace(/\D/g,"");if(+o.tien<1000)return bao("Ghi đủ số tiền nhé, ví dụ 150.000");
+  const nut=[...f.querySelectorAll(".row button")];ban(ev.submitter||nut[0],async()=>{nut.forEach(b=>b.disabled=true);try{D.tien=await api("ghiChiPhi",o);nhoLai()}finally{nut.forEach(b=>b.disabled=false)}
+   if(!o.ten)thang=o.ngay.slice(0,7);if(cur==="nha")veLai();else if(o.ten||$("th").value===thang)veTien();else veCong();
+   if(nua){e.nd.value=e.tien.value="";chon();e.nd.focus()}else $("dlg").close();bao("Đã ghi "+o.nd+" "+vn(+o.tien))})};
+ $("dlg").showModal()}
 
 /* ---------- cẩm nang ---------- */
 const laySach=async()=>{const m=await api("layCamNang");kho.set("sach",m);return m};
@@ -361,6 +390,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
  else if("xoaNv" in d)hoi("Xoá tài khoản "+d.xoaNv+"?","Máy của "+d.xoaNv+" bị thoát ngay và không nhận thông báo nữa. Lịch và giờ đã ghi vẫn còn.","Xoá tài khoản",async()=>{NV=await api("xoaNv",d.xoaNv);veNv();bao("Đã xoá tài khoản "+d.xoaNv)});
  else if(d.tin)moTin(d.tin);
  else if(d.chot)moChot(d.chot);
+ else if("chi" in d)moChi();
  else if(d.sk){const s=D.sk.find(x=>x.id===d.sk);moSk=d.sk;tim="";loc=!s||(!xong(s)&&cach(s.ngay)>=0)?"toi":"xong";di("lich");const el=main.querySelector("details[open]");if(el)el.scrollIntoView({block:"start"})}
  else if("toi" in d||"qua" in d){loc="qua" in d?"xong":"toi";moSk=tim="";di("lich")}
  else if(d.loc){loc=d.loc;moSk="";veLich()}
@@ -372,6 +402,7 @@ document.addEventListener("change",async e=>{const t=e.target;
  if(t.dataset.ck){const o=JSON.parse(kho.get("tick")||"{}");t.checked?o[t.dataset.ck]=1:delete o[t.dataset.ck];kho.set("tick",JSON.stringify(o))}
  else if(t.dataset.viec){const id=t.closest("details").dataset.id,s=D.sk.find(x=>x.id===id),box=t.closest(".in"),v=D.viec[id]=D.viec[id]||{},on=t.checked,ve=()=>{const n=dem(s);box.querySelector("[data-dem]").textContent=n+"/"+TONG;box.querySelector(".bar i").style.width=n/TONG*100+"%"};
   on?v[t.dataset.viec]=1:delete v[t.dataset.viec];ve();try{await api("tickViec",id,t.dataset.viec,on)}catch(x){on?delete v[t.dataset.viec]:v[t.dataset.viec]=1;t.checked=!on;ve();bao("Chưa lưu được: "+loi(x),6000)}}
+ else if(t.dataset.tt)datTt(t.dataset.tt,t.checked);
  else if(t.dataset.kh){t.disabled=true;try{D.khach=await api("doiTrangThaiKhach",t.dataset.kh,t.value);bao("Đã đổi trạng thái")}catch(x){bao(loi(x),6000)}if(cur==="khach")veDsKhach()}});
 document.addEventListener("toggle",e=>{const d=e.target;if(!d.matches||!d.matches("details.ev"))return;const box=d.querySelector(":scope>.in");if(d.open){moSk=d.dataset.id;if(!box.innerHTML)box.innerHTML=chiTiet(D.sk.find(x=>x.id===d.dataset.id))}else if(moSk===d.dataset.id)moSk=""},true);
 

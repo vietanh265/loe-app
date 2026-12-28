@@ -218,6 +218,7 @@ function soThang(){const s=D.tien.sk.filter(x=>x.ngay.startsWith(thang)&&song(x)
 function luongThang(){const o={},ghi=(ngay,ai)=>{const m=ngay.slice(0,7),k=m+"|"+ai;return o[k]=o[k]||{m,ai,ca:0,gio:0,tien:0,tra:0}};
  D.tien.luong.forEach(x=>{const r=ghi(x.ngay,x.ai);r.ca++;r.gio+=x.gio;r.tien+=x.tien});(D.tien.tra||[]).forEach(x=>{ghi(x.ngay,x.ai).tra+=x.tien});
  return Object.values(o).filter(r=>r.tien||r.tra||D.nhanSu.includes(r.ai)).map(r=>({...r,con:r.tien-r.tra}))}
+const nutTra=r=>'<div class="row" style="justify-content:flex-end"><b style="font-size:17px">'+vn(r.con)+"</b>"+'<button'+(stk(r.ai)?' class="pri" data-tra="'+esc(r.ai)+'" data-m="'+r.m+'" aria-label="Chuyển lương cho '+esc(r.ai)+'">Chuyển':' data-stk="'+esc(r.ai)+'" aria-label="Thêm số tài khoản của '+esc(r.ai)+'">Thêm STK')+"</button></div>";
 function veNha(){const s=sapToi(),e=s[0],cb=canhBao(),chon=oThang(),{sum,no}=soThang(),cong=sum("cong"),phi=sum("phi"),biet=!!D.tien.tra;
  const L=luongThang(),ng=L.filter(r=>r.m===thang).sort((a,b)=>b.con-a.con||b.tien-a.tien),cu=biet?L.filter(r=>r.m<thang&&r.con>0).sort((a,b)=>b.m.localeCompare(a.m)):[],tong=ng.reduce((a,r)=>a+Math.max(0,r.con),0);
  const thieu=D.sk.filter(x=>song(x)&&x.ngay.startsWith(thang)&&cach(x.ngay)<0&&!x.di).length,dong=x=>'<button class="al" data-sk="'+esc(x.id)+'"><span><b>'+esc(x.ten)+'</b><span class="mut sm">'+esc(x.thu)+" "+dm(x.ngay)+", "+esc(x.den||"chưa có giờ")+". "+esc(x.di||"Chưa chốt người")+(x.di?nhanCa(x):"")+"</span></span>"+ic("di")+"</button>";
@@ -228,12 +229,60 @@ function veNha(){const s=sapToi(),e=s[0],cb=canhBao(),chon=oThang(),{sum,no}=soT
  +'<div class="hd" style="margin:12px 0 12px"><h2 class="to">Thu chi và công</h2>'+chon+"</div>"
  +'<div class="two tq"><div class="card"><dl class="kpi hai num"><div class="w"><dt>Doanh thu</dt><dd class="lon">'+vn(sum("thu"))+'</dd><p class="sm mut">'+(no==null?"Theo giá trị đơn, gồm cả tiền khách chưa trả":no?"Khách còn phải trả <b>"+vn(no)+"</b>":sum("thu")?"Khách đã trả đủ":"Tháng này chưa có đơn")+'</p></div><div><dt>Chi phí</dt><dd>'+vn(cong+phi)+'</dd><p class="sm mut">Tiền công '+vn(cong)+"<br>Chi phí khác "+vn(phi)+"</p></div><div><dt>Lợi nhuận</dt><dd>"+vn(sum("lai"))+'</dd></div></dl><div class="row" style="margin-top:18px"><button data-chi style="flex:1">Thêm chi phí</button><button data-go="cong" style="flex:1">Xem từng sự kiện</button></div></div>'
  +'<div class="card num"><div class="dau"><h2>'+(biet?"Phải trả tháng ":"Tiền công tháng ")+(+thang.slice(5))+'</h2>'+(biet?'<b class="lon">'+vn(tong)+"</b>":"")+"</div>"
- +(ng.map(r=>'<div class="lg"><div><b>'+esc(r.ai)+'</b><p class="sm mut">'+r.ca+" ca, "+h1(r.gio)+(biet&&r.tra?". Công "+vn(r.tien)+", đã trả "+vn(r.tra):"")+"</p></div>"+(!biet?"<b>"+vn(r.tien)+"</b>":r.con>0?"<b>"+vn(r.con)+"</b>":r.con<0?'<span class="pill wa">Trả dư '+vn(-r.con)+"</span>":r.tien?'<span class="pill ok">Đã trả đủ</span>':'<span class="pill">Chưa có tiền công</span>')+"</div>").join("")||'<p class="empty">Tháng này chưa ai có công.</p>')
- +(cu.length?'<p class="moc">Tháng cũ chưa trả</p>'+cu.map(r=>'<div class="lg"><div><b>'+esc(r.ai)+'</b><p class="sm mut">Tháng '+tenTh(r.m)+", "+r.ca+" ca</p></div><b>"+vn(r.con)+"</b></div>").join(""):"")
+ +(ng.map(r=>'<div class="lg"><div><b>'+esc(r.ai)+'</b><p class="sm mut">'+r.ca+" ca, "+h1(r.gio)+(biet&&r.tra?". Công "+vn(r.tien)+", đã trả "+vn(r.tra):"")+"</p></div>"+(!biet?"<b>"+vn(r.tien)+"</b>":r.con>0?nutTra(r):r.con<0?'<span class="pill wa">Trả dư '+vn(-r.con)+"</span>":r.tien?'<span class="pill ok">Đã trả đủ</span>':'<span class="pill">Chưa có tiền công</span>')+"</div>").join("")||'<p class="empty">Tháng này chưa ai có công.</p>')
+ +(cu.length?'<p class="moc">Tháng cũ chưa trả</p>'+cu.map(r=>'<div class="lg"><div><b>'+esc(r.ai)+'</b><p class="sm mut">Tháng '+tenTh(r.m)+", "+r.ca+" ca</p></div>"+nutTra(r)+"</div>").join(""):"")
  +(biet?"":'<p class="sm mut" style="margin-top:10px">Chưa đọc được phần đã trả lương, nên đây là tổng tiền công.</p>')
  +(thieu?'<button class="al" data-qua><span><b>'+thieu+' ca đã qua chưa chốt người đi</b><span class="mut sm">Tiền công các ca này chưa được tính ở trên</span></span>'+ic("di")+"</button>":"")+"</div></div>"
  +(cb.length?'<div class="card"><h2>Cần xử lý</h2>'+cb.map(c=>'<button class="al" data-sk="'+esc(c.e.id)+'"><span><b>'+esc(c.e.ten)+'</b><span class="mut sm">'+khi(c.e.ngay)+": "+esc(c.t)+"</span></span>"+ic("di")+"</button>").join("")+"</div>":""));
  $("th").onchange=ev=>{thang=ev.target.value;const y=main.scrollTop;veNha();main.scrollTop=y;$("th").focus({preventScroll:true})}}
+
+/* ---------- số tài khoản, chuyển lương ---------- */
+/* Mã ngân hàng theo danh sách của VietQR, ngân hàng hay dùng lên trước */
+const NH=[["970422","MB (Quân Đội)"],["970436","Vietcombank"],["970407","Techcombank"],["970415","VietinBank"],["970418","BIDV"],["970405","Agribank"],["970432","VPBank"],["970423","TPBank"],["970416","ACB"],["970403","Sacombank"],["970441","VIB"],["963388","Timo"],["546034","Cake"],["971025","MoMo"],["971101","ZaloPay"],["970425","ABBANK"],["970409","Bac A Bank"],["970438","BaoViet Bank"],["970454","BVBank (Bản Việt)"],["422589","CIMB"],["970446","Co-opBank"],["970431","Eximbank"],["970437","HDBank"],["970452","KienlongBank"],["970449","LPBank"],["970426","MSB"],["970428","Nam A Bank"],["970419","NCB"],["970448","OCB"],["970430","PGBank"],["970412","PVcomBank"],["970400","Saigonbank"],["970429","SCB"],["970440","SeABank"],["970443","SHB"],["970424","Shinhan Bank"],["546035","Ubank"],["970427","VietABank"],["970433","VietBank"],["970457","Woori Bank"]];
+const tenNh=m=>(NH.find(n=>n[0]===m)||[0,"Ngân hàng "+m])[1],stk=ai=>(D.stk||{})[ai];
+/* Chuỗi VietQR theo chuẩn EMVCo. Dựng ngay trên máy, không gửi số tài khoản đi đâu. */
+function chuoiQr(nh,so,tien,nd){const f=(k,v)=>k+String(v.length).padStart(2,"0")+v,s="000201010212"+f("38","0010A000000727"+f("01",f("00",nh)+f("01",so))+"0208QRIBFTTA")+"5303704"+f("54",String(Math.round(tien)))+"5802VN"+f("62",f("08",nd))+"6304";
+ let c=65535;for(const x of s){c^=x.charCodeAt(0)<<8;for(let i=0;i<8;i++)c=(c&32768?c<<1^4129:c<<1)&65535}return s+c.toString(16).toUpperCase().padStart(4,"0")}
+/* Chữ không dấu -> lưới ô đen trắng. Mức sửa lỗi M, cỡ 5 đến 10, đủ cho mọi mã VietQR. */
+function luoiQr(t){const EC=[24,16,18,22,22,26],KH=[2,4,4,4,5,5],b=[...t].map(c=>c.charCodeAt(0));let v=5,n,o,nk,ec;
+ for(;;v++){if(v>10)throw new Error("Nội dung mã QR dài quá.");n=v*4+17;const g=Math.floor(v/7)+2;o=(16*v+128)*v+64-((25*g-10)*g-55)-(v>=7?36:0);ec=EC[v-5];nk=KH[v-5];if((o>>3)-ec*nk>=b.length+(v>9?3:2))break}
+ const tong=o>>3,can=tong-ec*nk,bit=[],day=(x,k)=>{while(k--)bit.push(x>>k&1)};day(4,4);day(b.length,v>9?16:8);b.forEach(x=>day(x,8));day(0,Math.min(4,can*8-bit.length));while(bit.length%8)bit.push(0);
+ const d=[];for(let i=0;i<bit.length;i+=8)d.push(parseInt(bit.slice(i,i+8).join(""),2));for(let p=236;d.length<can;p^=253)d.push(p);
+ const nhan=(x,y)=>{let z=0;for(let i=7;i>=0;i--){z=z<<1^(z>>7)*285;z^=(y>>i&1)*x}return z},chia=Array(ec).fill(0);chia[ec-1]=1;for(let i=0,r=1;i<ec;i++,r=nhan(r,2))for(let j=0;j<ec;j++){chia[j]=nhan(chia[j],r);if(j+1<ec)chia[j]^=chia[j+1]}
+ const ngan=nk-tong%nk,dai=Math.floor(tong/nk),K=[];for(let i=0,k=0;i<nk;i++){const x=d.slice(k,k+=dai-ec+(i<ngan?0:1)),r=Array(ec).fill(0);x.forEach(y=>{const h=y^r.shift();r.push(0);chia.forEach((c,j)=>r[j]^=nhan(c,h))});K.push([x,r])}
+ const ra=[];for(let i=0;i<=dai-ec;i++)K.forEach(k=>{if(i<k[0].length)ra.push(k[0][i])});for(let i=0;i<ec;i++)K.forEach(k=>ra.push(k[1][i]));
+ const M=Array.from({length:n},()=>Array(n).fill(null)),dat=(x,y,z)=>{if(x>=0&&y>=0&&x<n&&y<n)M[y][x]=!!z};
+ for(let i=0;i<n;i++){dat(6,i,i%2===0);dat(i,6,i%2===0)}
+ [[3,3],[n-4,3],[3,n-4]].forEach(([x,y])=>{for(let i=-4;i<5;i++)for(let j=-4;j<5;j++){const k=Math.max(Math.abs(i),Math.abs(j));dat(x+i,y+j,k!==2&&k!==4)}});
+ const g=Math.floor(v/7)+2,buoc=Math.ceil((v*4+4)/(g*2-2))*2,vt=[6];for(let i=g-2;i>=0;i--)vt.push(n-7-i*buoc);
+ vt.forEach((x,i)=>vt.forEach((y,j)=>{if((!i&&!j)||(!i&&j===g-1)||(i===g-1&&!j))return;for(let p=-2;p<3;p++)for(let q=-2;q<3;q++)dat(x+p,y+q,Math.max(Math.abs(p),Math.abs(q))!==1)}));
+ /* 0x5412: mức M, mặt nạ 0 */
+ const fm=i=>21522>>i&1;for(let i=0;i<6;i++)dat(8,i,fm(i));dat(8,7,fm(6));dat(8,8,fm(7));dat(7,8,fm(8));for(let i=9;i<15;i++)dat(14-i,8,fm(i));for(let i=0;i<8;i++)dat(n-1-i,8,fm(i));for(let i=8;i<15;i++)dat(8,n-15+i,fm(i));dat(8,n-8,1);
+ if(v>=7){let r=v;for(let i=0;i<12;i++)r=r<<1^(r>>11)*7973;const w=v<<12|r;for(let i=0;i<18;i++){const x=n-11+i%3,y=Math.floor(i/3);dat(x,y,w>>i&1);dat(y,x,w>>i&1)}}
+ let i=0;for(let x=n-1;x>0;x-=2){if(x===6)x=5;for(let k=0;k<n;k++)for(let j=0;j<2;j++){const X=x-j,Y=(x+1&2)?k:n-1-k;if(M[Y][X]!==null)continue;M[Y][X]=!!((i<ra.length*8?ra[i>>3]>>7-(i&7)&1:0)^((X+Y)%2===0));i++}}
+ return M}
+function anhQr(a,ten,tien,nd){const M=luoiQr(chuoiQr(a.nh,a.so,tien,nd)),n=M.length,o=Math.floor(560/n),c=document.createElement("canvas"),x=c.getContext("2d"),W=c.width=720,le=Math.round((W-o*n)/2);c.height=o*n+290;
+ x.fillStyle="#fff";x.fillRect(0,0,W,c.height);x.fillStyle="#000";M.forEach((h,i)=>h.forEach((d,j)=>{if(d)x.fillRect(le+j*o,60+i*o,o,o)}));
+ x.textAlign="center";let y=60+o*n+66;[["800 44px",vn(tien)],["700 28px",a.chu],["500 26px",tenNh(a.nh)+", "+a.so],["500 24px",nd]].forEach(([f,t])=>{x.font=f+' "Plus Jakarta Sans",system-ui,sans-serif';x.fillText(t,W/2,y,W-60);y+=44});return c}
+/* m: tháng lương, dạng 2026-12 */
+function moTra(ai,m){const a=stk(ai),r=luongThang().find(x=>x.ai===ai&&x.m===m);if(!a)return moStk(ai);if(!r||r.con<=0)return;
+ const nd=("LOE luong T"+(+m.slice(5))+" "+kd(ai).toUpperCase().replace(/[^A-Z0-9 ]/g,"")).slice(0,25).trim(),c=anhQr(a,ai,r.con,nd),tep="luong-T"+(+m.slice(5))+"-"+kd(ai).replace(/[^a-z0-9]+/g,"-")+".png";
+ const o=(t,v,ch)=>'<div class="lg"><div><p class="sm mut">'+t+'</p><b style="overflow-wrap:anywhere">'+esc(v)+"</b></div>"+(ch?'<button type="button" data-ch="'+esc(ch)+'" aria-label="Copy '+t.toLowerCase()+'">Copy</button>':"<span></span>")+"</div>";
+ $("dt").textContent="Chuyển lương T"+(+m.slice(5))+" cho "+ai;
+ $("db").innerHTML='<img alt="Mã QR chuyển '+vn(r.con)+" cho "+esc(ai)+'" src="'+c.toDataURL("image/png")+'" style="display:block;width:min(100%,300px);margin:0 auto 6px;border-radius:16px"><div class="num">'+o("Số tài khoản, "+esc(tenNh(a.nh)),a.so,a.so)+o("Chủ tài khoản",a.chu)+o("Số tiền",vn(r.con),String(r.con))+o("Nội dung",nd,nd)+'</div><button class="pri" id="lq" style="width:100%;margin-top:14px">Lưu ảnh QR</button><p class="sm mut" style="margin-top:10px">Mở app ngân hàng, quét mã này hoặc chọn ảnh vừa lưu, là có sẵn số tài khoản và số tiền. Đối chiếu tên người nhận rồi hãy chuyển. Chuyển xong thì ghi đã trả ở tab Bảng lương của Dashboard như trước.</p><div class="row" style="margin-top:14px"><a class="btn" style="flex:1" href="'+esc((D.link.find(l=>/bảng lương/i.test(l[0]))||["","","#"])[2])+'">Mở Bảng lương</a><button data-dong style="flex:1">Đóng</button></div>';
+ $("db").querySelectorAll("[data-ch]").forEach(b=>b.onclick=async()=>{let k=true;try{await navigator.clipboard.writeText(b.dataset.ch)}catch(e){k=false}bao(k?"Đã copy "+b.dataset.ch:"Máy chặn copy, giữ vào số để copy")});
+ /* Dựng ảnh trước, vì iPhone chỉ cho chia sẻ ngay lúc bấm */
+ let anh=null;c.toBlob(x=>{anh=x},"image/png");
+ $("lq").onclick=async()=>{if(!anh)return;const f=new File([anh],tep,{type:"image/png"});
+  if(matchMedia("(pointer:coarse)").matches&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]})}catch(e){if(e.name!=="AbortError")bao("Chưa lưu được, giữ vào mã QR để lưu ảnh nhé.",6000)}return}
+  const l=document.createElement("a");l.href=URL.createObjectURL(anh);l.download=tep;l.click();setTimeout(()=>URL.revokeObjectURL(l.href),6e4);bao("Đã lưu ảnh QR")};
+ $("dlg").showModal()}
+function moStk(ai){const a=stk(ai)||{nh:NH[0][0],so:"",chu:""},ds=NH.some(n=>n[0]===a.nh)?NH:[[a.nh,tenNh(a.nh)],...NH];$("dt").textContent="Số tài khoản của "+ai;
+ $("db").innerHTML='<form id="fs"><div class="fm"><label class="w">Ngân hàng<select name="nh">'+ds.map(n=>'<option value="'+n[0]+'"'+(n[0]===a.nh?" selected":"")+">"+esc(n[1])+'</option>').join("")+'</select></label><label class="w">Số tài khoản<input name="so" required maxlength="30" autocomplete="off" autocapitalize="characters" spellcheck="false" value="'+esc(a.so)+'"></label><label class="w">Tên chủ tài khoản<input name="chu" required maxlength="60" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Như hiện trên app ngân hàng" value="'+esc(a.chu)+'"></label></div><div class="row" style="margin-top:16px"><button class="pri" style="flex:1">Lưu</button>'+(a.so?'<button type="button" id="xs">Xoá</button>':"")+'<button type="button" data-dong>Đóng</button></div></form>';
+ const luu=async(o,t)=>{D.stk=await api("datStk",ai,o);nhoLai();$("dlg").close();veLai();bao(t)};
+ $("fs").onsubmit=ev=>{ev.preventDefault();const f=ev.target;ban(f.querySelector(".pri"),()=>luu(Object.fromEntries(new FormData(f)),"Đã lưu số tài khoản của "+ai))};
+ if(a.so)$("xs").onclick=()=>hoi("Xoá số tài khoản của "+ai+"?","Xoá rồi muốn dùng lại thì phải nhập lại.","Xoá",()=>luu({so:""},"Đã xoá số tài khoản của "+ai));
+ if(!$("dlg").open)$("dlg").showModal()}
 
 /* ---------- lịch ---------- */
 function veLich(){trang(dau("Lịch sự kiện","Lấy từ Sheet lịch của nhóm",'<a class="btn" href="'+esc(D.link[0][2])+'">Mở Sheet lịch</a>')
@@ -341,7 +390,7 @@ const LINKNV="https://app.loebooth.click/nv/";let NV=null;
 async function veNv(){if(!NV){trang(dau("Nhân viên")+'<p class="empty">Đang lấy danh sách…</p>');try{NV=await api("layNhanVien")}catch(e){if(cur==="nv")trang(dau("Nhân viên")+'<div class="card"><p>'+esc(loi(e))+"</p></div>");return}if(cur!=="nv")return}
  const co=NV.ds.filter(n=>n.coPin),dong=(t,p)=>'<div style="padding:12px 0;border-top:1px solid var(--hair)"><b>'+esc(t)+'</b><p class="sm mut">'+esc(p)+"</p></div>";
  trang(dau("Nhân viên",co.length+" người dùng được app",'<button data-tai-nv>Tải lại</button>')
- +'<div class="two"><div class="card"><h2>Tài khoản</h2>'+NV.ds.map(n=>'<div class="row" style="padding:12px 0;border-top:1px solid var(--hair);justify-content:space-between"><div><b>'+esc(n.ten)+'</b><p class="sm mut">'+(!n.coPin?"Chưa có PIN":n.may?n.may+" máy đang nhận thông báo":"Có PIN, chưa bật thông báo")+(n.conTen?"":". Tên này không còn trong Sheet lịch")+'</p></div><div class="row">'+(n.conTen?'<button data-pin-nv="'+esc(n.ten)+'">'+(n.coPin?"Đổi PIN":"Tạo PIN")+"</button>":"")+(n.coPin?'<button data-xoa-nv="'+esc(n.ten)+'">Xoá</button>':"")+"</div></div>").join("")+'<p class="sm mut" style="margin-top:12px">Thêm người mới: đổi tiêu đề cột “NHÂN SỰ 4” trong Sheet lịch thành tên của họ, rồi tạo PIN ở đây.</p></div>'
+ +'<div class="two"><div class="card"><h2>Tài khoản</h2>'+NV.ds.map(n=>'<div class="row" style="padding:12px 0;border-top:1px solid var(--hair);justify-content:space-between"><div><b>'+esc(n.ten)+'</b><p class="sm mut">'+(!n.coPin?"Chưa có PIN":n.may?n.may+" máy đang nhận thông báo":"Có PIN, chưa bật thông báo")+(n.conTen?"":". Tên này không còn trong Sheet lịch")+(stk(n.ten)?"<br>"+esc(tenNh(stk(n.ten).nh)+" "+stk(n.ten).so+", "+stk(n.ten).chu):"")+'</p></div><div class="row">'+(n.conTen||stk(n.ten)?'<button data-stk="'+esc(n.ten)+'">'+(stk(n.ten)?"Sửa STK":"Thêm STK")+"</button>":"")+(n.conTen?'<button data-pin-nv="'+esc(n.ten)+'">'+(n.coPin?"Đổi PIN":"Tạo PIN")+"</button>":"")+(n.coPin?'<button data-xoa-nv="'+esc(n.ten)+'">Xoá PIN</button>':"")+"</div></div>").join("")+'<p class="sm mut" style="margin-top:12px">Thêm người mới: đổi tiêu đề cột “NHÂN SỰ 4” trong Sheet lịch thành tên của họ, rồi tạo PIN ở đây.</p></div>'
  +'<form class="card" id="fg"><h2>Gửi thông báo</h2><div class="fm"><label class="w">Gửi cho<select name="cho"><option>Tất cả</option>'+co.map(n=>"<option>"+esc(n.ten)+"</option>").join("")+'</select></label><label class="w">Nội dung<textarea name="nd" maxlength="300" required placeholder="Mai có mặt sớm 30 phút nhé"></textarea></label></div><button class="pri" style="width:100%;margin-top:14px">Gửi</button></form></div>'
  +'<div class="two"><div class="card"><h2>Nhân viên báo</h2>'+(NV.bao.map(b=>dong(b.ai+": "+b.loai,[b.nd,b.sk,b.luc].filter(Boolean).join(". "))).join("")||'<p class="empty">Chưa có ai báo gì.</p>')+'</div><div class="card"><h2>Giờ tới, giờ về</h2>'+(NV.cham.map(c=>dong(c.ai+" tới "+c.den+(c.ve?", về "+c.ve.slice(-5):", chưa bấm về"),c.ten+(c.ghi?". "+c.ghi:""))).join("")||'<p class="empty">Chưa có ai bấm giờ.</p>')+'<p class="sm mut" style="margin-top:12px">Chỉ để đối chiếu. Công vẫn tính theo giờ trong lịch, ai làm khác thì bạn ghi ở Công & doanh thu.</p>'+"</div></div>");
  $("fg").onsubmit=ev=>{ev.preventDefault();const f=ev.target,o=Object.fromEntries(new FormData(f));ban(f.querySelector("button"),async()=>{const n=await api("guiThongBao",o);f.nd.value="";bao(n?"Đã gửi tới "+n+" máy":"Đã lưu vào app. Chưa máy nào bật thông báo nên không có chuông.",6000)})}}
@@ -393,6 +442,8 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
  else if(d.tin)moTin(d.tin);
  else if(d.chot)moChot(d.chot);
  else if("chi" in d)moChi();
+ else if(d.tra)moTra(d.tra,d.m);
+ else if(d.stk)moStk(d.stk);
  else if(d.sk){const s=D.sk.find(x=>x.id===d.sk);moSk=d.sk;tim="";loc=!s||(!xong(s)&&cach(s.ngay)>=0)?"toi":"xong";di("lich");const el=main.querySelector("details[open]");if(el)el.scrollIntoView({block:"start"})}
  else if("toi" in d||"qua" in d){loc="qua" in d?"xong":"toi";moSk=tim="";di("lich")}
  else if(d.loc){loc=d.loc;moSk="";veLich()}
